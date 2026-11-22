@@ -204,7 +204,7 @@ body {
 }
 
 /* ==========================================================================
-   Hero Section
+   Hero Section & Portrait Layout
    ========================================================================== */
 .hero-section {
   padding: 4.5rem 0 3.5rem;
@@ -237,13 +237,25 @@ body {
   box-shadow: 0 0 0 3px rgba(155, 178, 123, 0.35);
 }
 
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero-text-col {
+  display: flex;
+  flex-direction: column;
+}
+
 .hero-greeting {
-  font-size: clamp(2.5rem, 7vw, 4.25rem);
+  font-size: clamp(2.35rem, 6vw, 3.75rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   color: var(--text-primary);
   line-height: 1.15;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .name-highlight {
@@ -256,42 +268,93 @@ body {
   background-position: 0 92%;
 }
 
-/* Editable Placeholder Boxes */
-.placeholder-box {
-  background-color: var(--bg-card);
-  border: 1.5px dashed var(--c-blue);
-  border-radius: var(--radius-md);
-  padding: 1.35rem 1.6rem;
-  margin-bottom: 1.35rem;
-  box-shadow: var(--shadow-sm);
-  transition: var(--transition);
+.hero-college {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  line-height: 1.7;
+  margin-bottom: 1.1rem;
 }
 
-.placeholder-box:hover {
-  border-color: var(--c-mauve);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
+.hero-college strong {
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
-.placeholder-header {
-  margin-bottom: 0.65rem;
-}
-
-.placeholder-text {
+.hero-bio {
   font-size: 1.05rem;
   color: var(--text-secondary);
-  line-height: 1.7;
-}
-
-.editable-field {
-  color: var(--text-primary);
-  font-weight: 600;
-  border-bottom: 2px solid var(--c-yellow);
-  padding-bottom: 1px;
+  line-height: 1.75;
+  margin-bottom: 1.75rem;
 }
 
 .hero-cta-row {
-  margin-top: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+/* Portrait Photo Styling */
+.hero-media-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.portrait-wrapper {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  flex-shrink: 0;
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 28px;
+  border: 4px solid #ffffff;
+  box-shadow: 0 12px 32px -6px rgba(195, 143, 173, 0.3), 0 4px 12px rgba(30, 36, 43, 0.06);
+  display: block;
+  position: relative;
+  z-index: 2;
+  transition: var(--transition);
+}
+
+.portrait-wrapper:hover .portrait-img {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -6px rgba(195, 143, 173, 0.4), 0 6px 16px rgba(30, 36, 43, 0.08);
+}
+
+.portrait-accent-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 34px;
+  background: linear-gradient(135deg, var(--c-blush), var(--c-pale-blue), var(--c-sage));
+  z-index: 1;
+  opacity: 0.85;
+}
+
+/* Playful Pastel Penguin Companion */
+.penguin-companion {
+  position: absolute;
+  bottom: -16px;
+  right: -20px;
+  z-index: 3;
+  width: 72px;
+  height: 72px;
+  filter: drop-shadow(0 6px 12px rgba(30, 36, 43, 0.12));
+  transition: transform var(--transition);
+  cursor: pointer;
+  user-select: none;
+}
+
+.penguin-companion:hover {
+  transform: scale(1.1) rotate(6deg);
+}
+
+.penguin-img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* ==========================================================================
@@ -608,6 +671,28 @@ body {
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 800px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .hero-media-col {
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .portrait-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+
+  .penguin-companion {
+    width: 60px;
+    height: 60px;
+    bottom: -12px;
+    right: -14px;
+  }
+
   .project-content-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -625,11 +710,31 @@ body {
   }
 
   .hero-section {
-    padding: 3.25rem 0 2.5rem;
+    padding: 3rem 0 2.25rem;
   }
 
   .hero-greeting {
-    font-size: 2.35rem;
+    font-size: 2.15rem;
+  }
+
+  .portrait-wrapper {
+    width: 170px;
+    height: 170px;
+  }
+
+  .portrait-img {
+    border-radius: 22px;
+  }
+
+  .portrait-accent-ring {
+    border-radius: 26px;
+  }
+
+  .penguin-companion {
+    width: 52px;
+    height: 52px;
+    bottom: -8px;
+    right: -8px;
   }
 
   .project-card {
@@ -663,3 +768,4 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
