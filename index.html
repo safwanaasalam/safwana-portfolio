@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Safwana Abdul Salam &mdash; Student Portfolio</title>
-  <meta name="description" content="Portfolio of Safwana Abdul Salam — IMCA student (2026–2030) and Team Lead for the Form Friend demo project.">
+  <title>Safwana Abdul Salam &mdash; Personal Portfolio</title>
+  <meta name="description" content="Portfolio of Safwana Abdul Salam — IMCA student at Rajagiri, Kalamassery and Team Lead for Form Friend. Creativity meets code.">
   
-  <!-- Google Fonts: Plus Jakarta Sans (clean, modern, highly legible) + Newsreader (editorial touches) -->
+  <!-- Google Fonts: Newsreader (Editorial Serif) + Caveat (Handwritten Annotations) + Plus Jakarta Sans (Clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Airy, Light Navigation Bar -->
+  <!-- ============================================================ -->
+  <!-- NAVIGATION BAR (Airy & Editorial)                            -->
+  <!-- ============================================================ -->
   <header class="navbar">
     <div class="container nav-container">
-      <a href="#intro" class="nav-brand">
-        Safwana Abdul Salam <span class="brand-accent-dot"></span>
+      <a href="#top" class="nav-brand">
+        <span class="nav-brand-main">Safwana</span>
+        <span class="nav-brand-dot font-hand">✦ portfolio</span>
       </a>
       <nav aria-label="Main Navigation">
         <ul class="nav-menu">
-          <li><a href="#intro" class="nav-link">About</a></li>
-          <li><a href="#project" class="nav-link">Project</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -33,63 +37,129 @@
 
   <main>
     <!-- ============================================================ -->
-    <!-- HERO SECTION                                                 -->
+    <!-- HERO SECTION (Personal Creative Space)                       -->
     <!-- ============================================================ -->
-    <section id="intro" class="hero-section">
+    <section id="top" class="hero-section">
+      <span id="intro"></span>
       <div class="container hero-container">
         
-        <!-- Academic Status Chip (Sage Green) -->
-        <div class="status-chip-wrap">
-          <span class="status-badge badge-sage">
-            <span class="status-pulse"></span>
-            IMCA &bull; 2026&ndash;2030 &bull; Currently Pursuing
+        <!-- Scrapbook Meta Row: Education Badge + Handwritten Annotation -->
+        <div class="hero-top-row">
+          <span class="scrapbook-badge">
+            <span class="scrapbook-badge-dot"></span>
+            IMCA '30 &bull; Rajagiri, Kalamassery
           </span>
+          <span class="hand-annotation">"currently figuring things out" ✦</span>
         </div>
 
         <div class="hero-grid">
+          <!-- Left Text Column -->
           <div class="hero-text-col">
-            <h1 class="hero-greeting">
-              Hi, I’m <span class="name-highlight">Safwana Abdul Salam</span>
+            <!-- Big Editorial Name Statement -->
+            <div class="hero-name-block">
+              <span class="hero-name-label">Personal Portfolio &bull; 2026</span>
+              <div class="hero-name-display">
+                <span class="hero-name-first">Safwana</span>
+                <span class="hero-name-last">Abdul Salam</span>
+              </div>
+            </div>
+
+            <!-- Headline: "Creativity meets code." with hand-drawn scribble -->
+            <h1 class="hero-headline font-serif">
+              Creativity meets <span class="highlight-artistic">code<svg class="scribble-underline" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2,9 C25,2 75,12 98,6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span>.
             </h1>
 
-            <p class="hero-college">
-              Pursuing Integrated Master's In Computer Application (IMCA) at 
-              <strong>Rajagiri College Of Social Sciences, Kalamessery</strong> (2026&ndash;2030).
-            </p>
+            <div id="about" class="hero-about-block">
+              <!-- Rewritten Personal Bio -->
+              <p class="hero-bio">
+                Team Lead on <strong>Form Friend</strong> &mdash; a demo web app simplifying government document requirements for citizens before office visits. Focused on building clean, purposeful web experiences with modern tools and thoughtful design.
+              </p>
 
-            <p class="hero-bio">
-              A student who enjoys exploring different things, especially when creativity and technology come together. 
-              I like experimenting with ideas, trying out new tools, and figuring out how things work. 
-              Learning along the way and making things that reflect curiosity and practical problem solving.
-            </p>
+              <!-- Margin Hand Note with Arrow -->
+              <div class="hero-hand-note font-hand">
+                <svg class="hand-arrow" viewBox="0 0 36 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M2,18 C12,8 24,14 32,4 M26,2 L32,4 L30,10" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>designing, building &amp; exploring full-stack applications</span>
+              </div>
 
-            <div class="hero-cta-row">
-              <a href="#project" class="btn btn-primary">
-                Explore Project <span class="arrow-down" aria-hidden="true">&darr;</span>
-              </a>
+              <!-- Currently Building Status Line -->
+              <div class="currently-building-row">
+                <span class="pulse-indicator" aria-hidden="true"></span>
+                <span class="currently-building-text">
+                  <strong>Currently building:</strong> Form Friend &bull; Exploring full-stack applications
+                </span>
+              </div>
+
+              <!-- Proof Links Above the Fold (GitHub, LinkedIn, Resume) -->
+              <div class="hero-proof-links">
+                <a href="https://github.com/safwanaasalam" target="_blank" rel="noopener noreferrer" class="proof-tag" title="View GitHub Profile">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                  </svg>
+                  <span>GitHub</span>
+                  <span class="proof-arrow">&nearr;</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/safwana-abdul-salam" target="_blank" rel="noopener noreferrer" class="proof-tag" title="Connect on LinkedIn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.54a1.63 1.63 0 0 0-1.63 1.63c0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63Z"/>
+                  </svg>
+                  <span>LinkedIn</span>
+                  <span class="proof-arrow">&nearr;</span>
+                </a>
+
+                <a href="mailto:safwanaasalam@gmail.com?subject=Resume%20Request%20-%20Safwana%20Abdul%20Salam" class="proof-tag" title="Request Resume via Email">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                  <span>Resume</span>
+                  <span class="proof-arrow">&nearr;</span>
+                </a>
+              </div>
+
+              <!-- CTA Button -->
+              <div class="hero-cta-row">
+                <a href="#projects" class="btn btn-primary">
+                  View my work <span class="arrow-down" aria-hidden="true">&darr;</span>
+                </a>
+              </div>
             </div>
           </div>
 
+          <!-- Right Media Column: Scrapbook Portrait Composition -->
           <div class="hero-media-col">
-            <div class="portrait-wrapper">
-              <img 
-                src="images/safwana.png" 
-                alt="Portrait photo of Safwana Abdul Salam" 
-                class="portrait-img"
-                width="240"
-                height="240"
-              >
-              <div class="portrait-accent-ring" aria-hidden="true"></div>
-              <!-- Playful Pastel Penguin Detail -->
-              <div class="penguin-companion" title="Hello! 👋">
+            <div class="portrait-composition">
+              <!-- Washi Tape Accent -->
+              <div class="washi-tape" aria-hidden="true"></div>
+
+              <!-- Botanical Wildflower Branch SVG Decoration -->
+              <svg class="botanical-sprig" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 60 C 24 45, 36 28, 54 12" stroke-linecap="round"/>
+                <path d="M26 44 C 20 38, 22 30, 30 34 C 34 36, 32 42, 26 44 Z" fill="rgba(125, 140, 110, 0.22)"/>
+                <path d="M38 32 C 34 24, 40 18, 46 24 C 48 28, 44 32, 38 32 Z" fill="rgba(125, 140, 110, 0.22)"/>
+                <path d="M48 20 C 50 14, 58 14, 58 20 C 58 24, 52 24, 48 20 Z" fill="rgba(207, 138, 138, 0.3)"/>
+                <circle cx="56" cy="14" r="3" fill="#cf8a8a"/>
+                <circle cx="28" cy="46" r="2.5" fill="#c99a4c"/>
+              </svg>
+
+              <!-- Photo Frame -->
+              <div class="portrait-frame">
                 <img 
-                  src="images/penguin.svg" 
-                  alt="Playful pastel penguin illustration" 
-                  class="penguin-img"
-                  width="72"
-                  height="72"
+                  src="images/safwana.png" 
+                  alt="Portrait photo of Safwana Abdul Salam" 
+                  class="portrait-img"
+                  width="290"
+                  height="290"
                 >
               </div>
+
+              <!-- Handwritten Caption -->
+              <p class="portrait-caption font-hand">Saf &bull; designing, coding &amp; drinking tea ☕</p>
             </div>
           </div>
         </div>
@@ -98,31 +168,102 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- FEATURED PROJECT SECTION (Form Friend)                       -->
+    <!-- SKILLS & TOOLS SECTION (Atelier Specimen Showcase)            -->
     <!-- ============================================================ -->
-    <section id="project" class="project-section">
+    <section id="skills" class="skills-section">
+      <div class="container">
+        <div class="section-heading-group">
+          <span class="section-eyebrow font-hand">// 01 &bull; curiosity &amp; craft</span>
+          <h2 class="section-title font-serif">Skills &amp; Tools</h2>
+          <p class="section-subtitle">Technologies, software, and platforms I work with and explore.</p>
+        </div>
+
+        <!-- Clearly Defined Atelier Box with Tactile Specimen Cards -->
+        <div class="skills-atelier-box" aria-label="Skills &amp; Tools Atelier Showcase">
+          
+          <!-- Top Row (Programming + Design) — Moves Left -->
+          <div class="skills-row-viewport" aria-label="Programming and Design skills">
+            <div class="skills-row skills-row-top">
+              <!-- Programming: Python, Java, C -->
+              <div class="specimen-card" tabindex="0">
+                <span class="specimen-tag"><span class="specimen-dot dot-programming"></span>DEV // 01</span>
+                <span class="specimen-name">Python</span>
+              </div>
+              <div class="specimen-card" tabindex="0">
+                <span class="specimen-tag"><span class="specimen-dot dot-programming"></span>DEV // 02</span>
+                <span class="specimen-name">Java</span>
+              </div>
+              <div class="specimen-card" tabindex="0">
+                <span class="specimen-tag"><span class="specimen-dot dot-programming"></span>DEV // 03</span>
+                <span class="specimen-name">C</span>
+              </div>
+
+              <!-- Design: Canva -->
+              <div class="specimen-card" tabindex="0">
+                <span class="specimen-tag"><span class="specimen-dot dot-design"></span>DESIGN // 04</span>
+                <span class="specimen-name">Canva</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row (AI Tools + Database) — Moves Right -->
+          <div class="skills-row-viewport" aria-label="AI Tools and Database skills">
+            <div class="skills-row skills-row-bottom">
+              <!-- AI Tools: ChatGPT, Claude, Antigravity -->
+              <div class="specimen-card" tabindex="0">
+                <span class="specimen-tag"><span class="specimen-dot dot-ai"></span>AI // 05</span>
+                <span class="specimen-name">ChatGPT</span>
+              </div>
+              <div class="specimen-card" tabindex="0">
+                <span class="specimen-tag"><span class="specimen-dot dot-ai"></span>AI // 06</span>
+                <span class="specimen-name">Claude</span>
+              </div>
+              <div class="specimen-card" tabindex="0">
+                <span class="specimen-tag"><span class="specimen-dot dot-ai"></span>AI // 07</span>
+                <span class="specimen-name">Antigravity</span>
+              </div>
+
+              <!-- Database: MySQL -->
+              <div class="specimen-card" tabindex="0">
+                <span class="specimen-tag"><span class="specimen-dot dot-database"></span>DATA // 08</span>
+                <span class="specimen-name">MySQL</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- FEATURED PROJECT SECTION (Form Friend — Editorial Spread)    -->
+    <!-- ============================================================ -->
+    <section id="projects" class="project-section">
+      <span id="project"></span>
       <div class="container">
         
         <div class="section-heading-group">
-          <span class="badge badge-mauve">Selected Work</span>
-          <h2 class="section-title">Featured Project</h2>
+          <span class="section-eyebrow font-hand">// 02 &bull; featured piece</span>
+          <h2 class="section-title font-serif">Selected Work</h2>
           <p class="section-subtitle">A college team collaboration built to solve a real everyday challenge.</p>
         </div>
 
-        <article class="project-card">
-          <div class="project-card-header">
-            <div class="project-tags">
-              <span class="badge badge-sage">College Team Project &bull; Demo</span>
-              <span class="badge badge-pale-blue">AI-Assisted Prototyping</span>
+        <article class="project-editorial-card">
+          <!-- Issue Header Bar -->
+          <div class="project-issue-bar">
+            <span class="project-issue-label">Vol. 01 &mdash; 2026 // College Team Demo</span>
+            <div class="project-pill-tags">
+              <span class="project-tag-pill">AI-Assisted Prototyping</span>
+              <span class="project-tag-pill">Citizen Service</span>
             </div>
-            <span class="project-year-tag">2026</span>
           </div>
 
-          <div class="project-content-grid">
-            <div class="project-info-col">
-              <h3 class="project-title">Form Friend</h3>
-              <p class="project-description">
-                A demo website that helps users check which documents may be needed for a government service before visiting an office.
+          <div class="project-editorial-grid">
+            <!-- Left Info Column -->
+            <div class="project-main-col">
+              <h3 class="project-title font-serif">Form Friend</h3>
+              <p class="project-lead-desc">
+                A demo website that helps users check which documents may be needed for a government service before visiting an office. Designed to reduce confusion, eliminate repeat visits, and make citizen interactions simpler and stress-free.
               </p>
 
               <div class="project-btn-wrap">
@@ -137,17 +278,24 @@
               </div>
             </div>
 
-            <div class="project-meta-col">
-              <div class="meta-card meta-role">
-                <span class="meta-label">My Role</span>
-                <p class="meta-text">
-                  <strong>Team Lead</strong> &mdash; Contributed to website development and final presentation.
+            <!-- Right Notes Column -->
+            <div class="project-notes-col">
+              <div class="editorial-note-card">
+                <div class="note-header">
+                  <span class="note-label">My Contribution</span>
+                  <span class="note-stamp font-hand">✦ leadership</span>
+                </div>
+                <p class="note-content">
+                  <strong>Team Lead</strong> &mdash; Led team coordination, contributed to website development, and managed the final presentation.
                 </p>
               </div>
 
-              <div class="meta-card meta-process">
-                <span class="meta-label">Development Note</span>
-                <p class="meta-text">
+              <div class="editorial-note-card">
+                <div class="note-header">
+                  <span class="note-label">Development Note</span>
+                  <span class="note-stamp font-hand">✦ workflow</span>
+                </div>
+                <p class="note-content">
                   Our team utilized AI tools while building the demo to support research and prototyping alongside hands-on development.
                 </p>
               </div>
@@ -159,42 +307,49 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- CONTACT SECTION                                              -->
+    <!-- CONTACT SECTION (Stationery Invitation)                      -->
     <!-- ============================================================ -->
     <section id="contact" class="contact-section">
       <div class="container">
         
         <div class="section-heading-group">
-          <span class="badge badge-yellow">Get in Touch</span>
-          <h2 class="section-title">Let’s Connect</h2>
-          <p class="section-subtitle">Feel free to reach out for conversations, ideas, or opportunities.</p>
+          <span class="section-eyebrow font-hand">// 03 &bull; open inbox</span>
+          <h2 class="section-title font-serif">Let’s Connect</h2>
+          <p class="section-subtitle">Whether you have a question, an interesting project idea, or just want to chat about tech &amp; design &mdash; my inbox is always open.</p>
         </div>
 
         <div class="contact-cards-grid">
-          <!-- Email Card -->
-          <div class="contact-card email-contact-card">
-            <span class="badge badge-pale-blue">Direct Email</span>
-            <h3 class="contact-card-title">Send a message</h3>
-            <p class="contact-card-desc">Have a question or want to collaborate? Drop me an email anytime.</p>
-            <a href="mailto:safwanaasalam@gmail.com" class="email-address-link">
+          <!-- Email Stationery Card -->
+          <div class="stationery-card">
+            <div>
+              <div class="card-stamp-row">
+                <span class="card-stamp-badge badge-email">Direct Email</span>
+                <span class="font-hand" style="color: var(--accent-sage); font-size: 1.15rem;">"say hi anytime" ✦</span>
+              </div>
+              <h3 class="stationery-card-title">Send a message</h3>
+              <p class="stationery-card-desc">Have a question, feedback, or want to collaborate? Drop me an email directly.</p>
+            </div>
+            <a href="mailto:safwanaasalam@gmail.com" class="email-display-link">
               safwanaasalam@gmail.com
             </a>
           </div>
 
-          <!-- LinkedIn Card -->
-          <div class="contact-card linkedin-contact-card">
-            <span class="badge badge-mauve">Professional Network</span>
-            <h3 class="contact-card-title">Connect on LinkedIn</h3>
-            <p class="contact-card-desc">View my profile, educational background, and updates on LinkedIn.</p>
+          <!-- LinkedIn Stationery Card -->
+          <div class="stationery-card">
+            <div>
+              <div class="card-stamp-row">
+                <span class="card-stamp-badge badge-linkedin">Professional</span>
+                <span class="font-hand" style="color: var(--accent-blue); font-size: 1.15rem;">"let's connect" ↗</span>
+              </div>
+              <h3 class="stationery-card-title">Connect on LinkedIn</h3>
+              <p class="stationery-card-desc">View my educational updates, network, and background on LinkedIn.</p>
+            </div>
             <a 
               href="https://www.linkedin.com/in/safwana-abdul-salam" 
               target="_blank" 
               rel="noopener noreferrer" 
-              class="btn btn-linkedin"
+              class="btn btn-secondary"
             >
-              <svg class="linkedin-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.8v8.37h-2.8v-8.37M7.86 6.54a1.63 1.63 0 0 0-1.63 1.63c0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63Z"/>
-              </svg>
               View LinkedIn Profile <span class="arrow-external" aria-hidden="true">&nearr;</span>
             </a>
           </div>
@@ -204,16 +359,150 @@
     </section>
   </main>
 
-  <!-- Clean, Warm Footer -->
+  <!-- ============================================================ -->
+  <!-- FOOTER (Editorial Colophon)                                  -->
+  <!-- ============================================================ -->
   <footer class="footer">
     <div class="container footer-container">
       <p class="footer-copy">&copy; <span id="current-year"></span> Safwana Abdul Salam &bull; IMCA Student</p>
-      <p class="footer-credit">Clean, accessible design crafted with pastel accents</p>
+      <p class="footer-note font-hand">“Crafted with care, curiosity, and code.” ✦</p>
     </div>
   </footer>
 
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- ============================================================ -->
+  <!-- PIP THE PENGUIN MASCOT GUIDE (Interactive Tour Guide)        -->
+  <!-- ============================================================ -->
+  <div class="guide" id="guide" aria-live="polite">
+    <div class="guide-bubble" id="guide-bubble">
+      <span id="guide-text"></span>
+      <button class="guide-close" id="guide-close" type="button" aria-label="Hide message">&times;</button>
+    </div>
+    <button class="guide-penguin" id="guide-penguin" type="button" aria-label="Penguin guide: tap for another comment">
+      <img src="images/penguin.png" alt="Pip the penguin guide" onerror="this.onerror=null; this.replaceWith(document.createTextNode('\uD83D\uDC27'))">
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      var NAME = "Pip"; // rename your penguin here
+
+      // Lines in Pip's voice - keys match section ids / categories
+      var lines = {
+        hero: [
+          "Welcome! I\u2019m " + NAME + ", Saf\u2019s sidekick. Scroll and I\u2019ll narrate.",
+          "She built this page. I supervised.",
+          "Tap me for another comment."
+        ],
+        about: [
+          "She learns by building things, so that\u2019s mostly what you\u2019ll see here.",
+          "Rough idea first, working thing second."
+        ],
+        skills: [
+          "Her toolbox. I\u2019m not allowed to touch the keyboard.",
+          "Not pictured: the hours of debugging."
+        ],
+        projects: [
+          "The good stuff. Click around, she won\u2019t mind.",
+          "Every one of these started as a rough idea."
+        ],
+        contact: [
+          "Say hi! She replies faster than I do, and I\u2019m a penguin.",
+          "Got an idea? She likes those."
+        ],
+        bottom: [
+          "That\u2019s the tour. Thanks for visiting!",
+          "You made it to the bottom. Come back soon!"
+        ]
+      };
+
+      var sectionMap = {
+        top: "hero",
+        hero: "hero",
+        intro: "hero",
+        about: "about",
+        skills: "skills",
+        project: "projects",
+        projects: "projects",
+        contact: "contact",
+        bottom: "bottom",
+        bye: "bottom"
+      };
+
+      var guide = document.getElementById("guide");
+      var text = document.getElementById("guide-text");
+      var penguin = document.getElementById("guide-penguin");
+      var closeBtn = document.getElementById("guide-close");
+      var current = null, counters = {}, hideTimer = null, muted = false;
+
+      function hop() {
+        penguin.classList.remove("hop");
+        void penguin.offsetWidth; // restart the animation
+        penguin.classList.add("hop");
+      }
+
+      function say(key, force) {
+        var mappedKey = sectionMap[key] || key;
+        if (!lines[mappedKey]) return;
+        if (muted && !force) return;
+        var i = counters[mappedKey] || 0;
+        text.textContent = lines[mappedKey][i % lines[mappedKey].length];
+        counters[mappedKey] = i + 1;
+        guide.classList.add("show");
+        hop();
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () { guide.classList.remove("show"); }, 7000);
+      }
+
+      function setSection(key) {
+        var mapped = sectionMap[key] || key;
+        if (mapped === current) return;
+        current = mapped;
+        say(mapped, false);
+      }
+
+      function atBottom() {
+        return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6;
+      }
+
+      // which section is crossing the middle of the screen
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !atBottom()) setSection(e.target.id);
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+
+      ["top", "about", "skills", "projects", "contact"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+
+      var ticking = false;
+      window.addEventListener("scroll", function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          if (atBottom()) setSection("bottom");
+          ticking = false;
+        });
+      }, { passive: true });
+
+      // tapping the penguin always answers, even after the bubble was closed
+      penguin.addEventListener("click", function () {
+        muted = false;
+        say(current || "hero", true);
+      });
+      closeBtn.addEventListener("click", function () {
+        muted = true;
+        guide.classList.remove("show");
+      });
+
+      // first hello
+      setTimeout(function () { setSection("hero"); }, 1300);
+    })();
   </script>
 </body>
 </html>

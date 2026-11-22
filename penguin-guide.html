@@ -1,0 +1,155 @@
+<!--
+  PENGUIN GUIDE (Pip) — paste this whole file's content just before </body> in index.html.
+  Needs: images/penguin.svg, and sections with ids: intro, skills, project, contact.
+  Edit the comments in the `lines` object, and the name in NAME.
+-->
+  <style>
+
+    .guide { position: fixed; right: 20px; bottom: 18px; z-index: 1000; display: flex; align-items: flex-end; gap: 6px; }
+    .guide-bubble {
+      position: relative; max-width: 240px; margin-bottom: 30px;
+      background: #fff; border: 1px solid #ece9e4; border-radius: 16px 16px 4px 16px;
+      padding: 10px 30px 10px 14px; font-size: .9rem; line-height: 1.45; color: #1f2328;
+      box-shadow: 0 14px 30px -18px rgba(40, 50, 70, .45);
+      opacity: 0; transform: translateY(8px) scale(.96); transform-origin: bottom right;
+      transition: opacity .25s ease, transform .25s ease; pointer-events: none;
+    }
+    .guide.show .guide-bubble { opacity: 1; transform: none; pointer-events: auto; }
+    .guide-close {
+      position: absolute; top: 4px; right: 6px; width: 22px; height: 22px;
+      border: 0; background: none; color: #5d6570; font-size: 1.1rem; line-height: 1; cursor: pointer; border-radius: 50%;
+    }
+    .guide-close:hover { background: #ece9e4; color: #1f2328; }
+    .guide-penguin {
+      width: 66px; height: 66px; padding: 0; border: 0; background: none; cursor: pointer;
+      font-size: 48px; line-height: 66px; text-align: center; transform-origin: 50% 90%;
+      filter: drop-shadow(0 6px 8px rgba(40, 50, 70, .18));
+    }
+    .guide-penguin img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .guide-penguin:focus-visible, .guide-close:focus-visible { outline: 3px solid #86a5c9; outline-offset: 3px; border-radius: 12px; }
+    .guide-penguin.hop { animation: guide-hop .55s ease; }
+    @keyframes guide-hop {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      30% { transform: translateY(-14px) rotate(-6deg); }
+      60% { transform: translateY(0) rotate(4deg); }
+      80% { transform: translateY(-4px) rotate(-2deg); }
+    }
+    @media (max-width: 820px) {
+      .guide-bubble { max-width: 185px; font-size: .85rem; }
+      .guide-penguin { width: 54px; height: 54px; line-height: 54px; font-size: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .guide-penguin.hop { animation: none; }
+      .guide-bubble { transition: none; }
+    }
+  </style>
+
+  <!-- Penguin guide -->
+  <div class="guide" id="guide" aria-live="polite">
+    <div class="guide-bubble" id="guide-bubble">
+      <span id="guide-text"></span>
+      <button class="guide-close" id="guide-close" type="button" aria-label="Hide message">&times;</button>
+    </div>
+    <button class="guide-penguin" id="guide-penguin" type="button" aria-label="Penguin guide: tap for another comment">
+      <img src="images/penguin.svg" alt="" onerror="this.replaceWith(document.createTextNode('\uD83D\uDC27'))">
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      var NAME = "Pip"; // rename your penguin here
+
+      // Edit the lines here. Keys match your section ids.
+      var lines = {
+        intro: [
+          "Welcome! I\u2019m " + NAME + ", Saf\u2019s sidekick. Scroll and I\u2019ll narrate.",
+          "She built this page. I supervised.",
+          "Tap me for another comment."
+        ],
+        skills: [
+          "Python, Java, C and yes, Canva. I\u2019m not allowed to touch the keyboard.",
+          "Not pictured: the hours of debugging."
+        ],
+        project: [
+          "Form Friend helps people check their documents before the trip to the office. She led the team!",
+          "A demo, but it solves a real everyday headache."
+        ],
+        contact: [
+          "Say hi! She replies faster than I do, and I\u2019m a penguin.",
+          "Got an idea? She likes those."
+        ],
+        bye: [
+          "That\u2019s the tour. Thanks for visiting!",
+          "You made it to the bottom. Come back soon!"
+        ]
+      };
+
+      var guide = document.getElementById("guide");
+      var text = document.getElementById("guide-text");
+      var penguin = document.getElementById("guide-penguin");
+      var closeBtn = document.getElementById("guide-close");
+      var current = null, counters = {}, hideTimer = null, muted = false;
+
+      function hop() {
+        penguin.classList.remove("hop");
+        void penguin.offsetWidth; // restart the animation
+        penguin.classList.add("hop");
+      }
+
+      function say(key, force) {
+        if (!lines[key]) return;
+        if (muted && !force) return;
+        var i = counters[key] || 0;
+        text.textContent = lines[key][i % lines[key].length];
+        counters[key] = i + 1;
+        guide.classList.add("show");
+        hop();
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () { guide.classList.remove("show"); }, 7000);
+      }
+
+      function setSection(key) {
+        if (key === current) return;
+        current = key;
+        say(key, false);
+      }
+
+      function atBottom() {
+        return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 6;
+      }
+
+      // which section is crossing the middle of the screen
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !atBottom()) setSection(e.target.id);
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      ["intro", "skills", "project", "contact"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+
+      var ticking = false;
+      window.addEventListener("scroll", function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          if (atBottom()) setSection("bye");
+          ticking = false;
+        });
+      }, { passive: true });
+
+      // tapping the penguin always answers, even after the bubble was closed
+      penguin.addEventListener("click", function () {
+        muted = false;
+        say(current || "intro", true);
+      });
+      closeBtn.addEventListener("click", function () {
+        muted = true;
+        guide.classList.remove("show");
+      });
+
+      // first hello
+      setTimeout(function () { setSection("intro"); }, 1300);
+    })();
+  </script>
