@@ -986,202 +986,95 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Certificates Experience Layout: Persistent Companion Dock & Timeline Rail
+   Certificates Timeline: Balanced Alternating Layout & Central Continuous Spine
    -------------------------------------------------------------------------- */
-.cert-experience-layout {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 3.25rem;
-  align-items: start;
-  max-width: 1040px;
+.cert-timeline-container {
+  position: relative;
+  max-width: 980px;
   margin: 0 auto;
-  position: relative;
+  padding: 2.5rem 0 1rem;
 }
 
-/* Persistent Companion Dock (EXACTLY ONE Pip on screen) */
-.cert-companion-dock {
-  position: relative;
-}
-
-.cert-companion-sticky {
-  position: sticky;
-  top: 110px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 1.75rem 1.25rem 1.5rem;
-  background-color: var(--bg-canvas);
-  border: 1px dashed var(--border-medium);
-  border-radius: var(--radius-xl);
-  box-shadow: 0 12px 30px -4px rgba(35, 31, 32, 0.08);
-  transition: all 0.3s ease;
-}
-
-.cert-pip-pedestal {
-  position: relative;
-  width: 130px;
-  height: 130px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0.85rem;
-}
-
-.cert-pip-halo {
-  position: absolute;
-  inset: 2px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(201, 154, 76, 0.2) 0%, rgba(207, 138, 138, 0.1) 60%, transparent 80%);
-  animation: star-twinkle 4s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.persistent-pip-img {
-  width: 115px;
-  height: 115px;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 8px 16px rgba(35, 45, 59, 0.14));
-  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transform-origin: center bottom;
-}
-
-.persistent-pip-img.pip-pose-transition {
-  opacity: 0.12;
-  transform: scale(0.88) rotate(-4deg);
-}
-
-.persistent-pip-img:hover {
-  transform: translateY(-4px) scale(1.04);
-}
-
-.cert-pip-speech-bubble {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 0.6rem 0.85rem;
-  box-shadow: var(--shadow-subtle);
-  position: relative;
-  width: 100%;
-  margin-bottom: 1rem;
-  min-height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cert-pip-speech-bubble::before {
-  content: '';
-  position: absolute;
-  top: -6px;
-  left: 50%;
-  transform: translateX(-50%) rotate(45deg);
-  width: 10px;
-  height: 10px;
-  background: var(--bg-surface);
-  border-left: 1px solid var(--border-subtle);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.cert-pip-speech-text {
-  color: var(--accent-sage);
-  font-size: 1.05rem;
-  line-height: 1.35;
-  font-weight: 600;
-  transition: opacity 0.18s ease;
-}
-
-.cert-pip-tracker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  width: 100%;
-  border-top: 1px dashed var(--border-subtle);
-  padding-top: 0.75rem;
-}
-
-.cert-pip-step-label {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.cert-pip-dots {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.cert-pip-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--border-medium);
-  transition: all 0.25s ease;
-}
-
-.cert-pip-dot.active {
-  background: var(--accent-gold);
-  width: 18px;
-  border-radius: var(--radius-pill);
-}
-
-/* Timeline & Milestones Column */
-.cert-milestones-column {
-  position: relative;
-  padding-left: 42px;
-  min-width: 0;
-}
-
-.cert-timeline-rail {
+/* Continuous Central Spine & Scroll Progress Fill */
+.cert-timeline-spine {
   position: absolute;
   top: 36px;
   bottom: 80px;
-  left: 11px;
+  left: 50%;
   width: 2px;
+  transform: translateX(-50%);
   background: linear-gradient(180deg, 
-    rgba(201, 154, 76, 0.35) 0%, 
-    rgba(35, 45, 59, 0.22) 20%, 
-    rgba(35, 45, 59, 0.22) 80%, 
-    rgba(207, 138, 138, 0.35) 100%
+    rgba(201, 154, 76, 0.25) 0%, 
+    rgba(35, 45, 59, 0.16) 15%, 
+    rgba(35, 45, 59, 0.16) 85%, 
+    rgba(207, 138, 138, 0.25) 100%
   );
   border-radius: 2px;
   z-index: 1;
 }
 
-.cert-timeline-rail-fill {
+.cert-timeline-spine-fill {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 0%;
-  background: linear-gradient(180deg, var(--accent-gold) 0%, var(--accent-rose) 100%);
+  background: linear-gradient(180deg, var(--accent-rose) 0%, var(--accent-gold) 50%, var(--accent-blue) 100%);
   border-radius: 2px;
-  transition: height 0.35s ease-out;
+  transition: height 0.3s ease-out;
 }
 
-/* Milestone Node */
+/* Timeline Items (Alternating Left & Right on Desktop) */
+.timeline-item {
+  position: relative;
+  margin-bottom: 4.5rem;
+  z-index: 2;
+}
+
+.timeline-item-left {
+  width: calc(50% - 46px);
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.timeline-item-right {
+  width: calc(50% - 46px);
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* Milestone Nodes on the Central Spine */
 .milestone-node {
   position: absolute;
-  left: 11px;
   top: 36px;
-  transform: translate(-50%, -50%);
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background-color: var(--bg-surface);
   border: 3px solid var(--accent-gold);
   box-shadow: 0 0 0 4px rgba(201, 154, 76, 0.16), var(--shadow-subtle);
-  z-index: 5;
+  z-index: 6;
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.milestone-story-card:hover .milestone-node {
+.timeline-item-left .milestone-node {
+  right: -46px;
+  transform: translate(50%, -50%);
+}
+
+.timeline-item-right .milestone-node {
+  left: -46px;
+  transform: translate(-50%, -50%);
+}
+
+.timeline-item:hover .milestone-node,
+.timeline-item.active .milestone-node {
   transform: translate(-50%, -50%) scale(1.22);
+}
+
+.timeline-item-left:hover .milestone-node,
+.timeline-item-left.active .milestone-node {
+  transform: translate(50%, -50%) scale(1.22);
 }
 
 .milestone-node-rose {
@@ -1199,45 +1092,80 @@ button {
   animation: pulse-gold-node 2.8s infinite;
 }
 
-/* Milestone Story Card (Unified, tight block) */
-.milestone-story-card {
+/* Milestone Card: Unified Paper Keepsake with Tight Information Flow */
+.milestone-card {
   position: relative;
-  margin-bottom: 3.75rem;
   background-color: var(--bg-canvas);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-xl);
-  padding: 1.75rem 1.85rem;
+  padding: 1.25rem 1.35rem 1.4rem;
   box-shadow: 0 10px 30px -4px rgba(35, 31, 32, 0.08), 0 3px 10px -2px rgba(35, 31, 32, 0.04);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.25s ease;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.25s ease;
 }
 
-.milestone-story-card:hover {
+.milestone-card.tilt-left {
+  transform: rotate(-1.4deg);
+}
+
+.milestone-card.tilt-right {
+  transform: rotate(1.4deg);
+}
+
+.milestone-card.tilt-slight {
+  transform: rotate(-0.9deg);
+}
+
+.milestone-card:hover {
+  transform: translateY(-6px) rotate(0deg) !important;
+  box-shadow: 0 22px 48px -8px rgba(35, 31, 32, 0.15);
   border-color: var(--border-focus);
-  box-shadow: 0 20px 48px -8px rgba(35, 31, 32, 0.15);
 }
 
-.milestone-inner-grid {
-  display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 2rem;
-  align-items: center;
+.milestone-card-media {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: #f0ece5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 1.15rem;
+  cursor: pointer;
+}
+
+.milestone-cert-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.milestone-card-media:hover .milestone-cert-img {
+  transform: scale(1.04);
+}
+
+.milestone-card-body {
+  display: flex;
+  flex-direction: column;
 }
 
 .milestone-meta-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 0.75rem;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
 }
 
 .milestone-date-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.8rem;
+  padding: 0.22rem 0.75rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-hand);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 600;
   color: var(--text-primary);
   background-color: var(--bg-surface);
@@ -1252,32 +1180,32 @@ button {
 
 .milestone-title {
   font-family: var(--font-serif);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.3;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.55rem;
 }
 
 .milestone-desc {
-  font-size: 0.94rem;
-  line-height: 1.6;
+  font-size: 0.92rem;
+  line-height: 1.58;
   color: var(--text-ink);
-  margin-bottom: 1.1rem;
+  margin-bottom: 1rem;
 }
 
-.milestone-footer {
+.milestone-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-top: 1px dashed var(--border-subtle);
-  padding-top: 0.75rem;
+  padding-top: 0.7rem;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
 .milestone-org {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-muted);
   display: inline-flex;
@@ -1289,7 +1217,7 @@ button {
   background: none;
   border: 0;
   color: var(--accent-rose);
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -1305,73 +1233,26 @@ button {
   background-color: var(--bg-warm-tint);
 }
 
-/* Floating Certificate Cards */
-.floating-cert-card {
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-lg);
-  padding: 10px 10px 12px;
-  box-shadow: 0 8px 24px -4px rgba(35, 31, 32, 0.1);
-  position: relative;
-  cursor: pointer;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.25s ease;
-}
-
-.floating-cert-card.tilt-left {
-  transform: rotate(-1.8deg);
-}
-
-.floating-cert-card.tilt-right {
-  transform: rotate(2deg);
-}
-
-.floating-cert-card.tilt-slight {
-  transform: rotate(-1.2deg);
-}
-
-.floating-cert-card:hover {
-  transform: translateY(-6px) rotate(0deg) !important;
-  box-shadow: 0 20px 42px -6px rgba(35, 31, 32, 0.18);
-  border-color: var(--border-focus);
-}
-
+/* Washi Tape Strip */
 .washi-tape-strip {
   position: absolute;
   top: -8px;
-  left: 20px;
-  width: 52px;
+  left: 24px;
+  width: 56px;
   height: 16px;
-  background: rgba(220, 205, 185, 0.7);
+  background: rgba(220, 205, 185, 0.75);
   backdrop-filter: blur(2px);
   transform: rotate(-3deg);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  border-left: 2px dashed rgba(255, 255, 255, 0.4);
-  border-right: 2px dashed rgba(255, 255, 255, 0.4);
-  z-index: 3;
+  border-left: 2px dashed rgba(255, 255, 255, 0.5);
+  border-right: 2px dashed rgba(255, 255, 255, 0.5);
+  z-index: 4;
   pointer-events: none;
 }
 
-.floating-cert-media {
-  position: relative;
-  width: 100%;
-  height: 185px;
-  background: #f0ece5;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-}
-
-.floating-cert-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-  transition: transform 0.45s ease;
-}
-
-.floating-cert-card:hover .floating-cert-img {
-  transform: scale(1.04);
+.washi-tape-strip.washi-gold {
+  background: rgba(230, 212, 175, 0.8);
+  transform: rotate(2.5deg);
 }
 
 .floating-cert-zoom-pill {
@@ -1389,46 +1270,48 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  opacity: 0.9;
+  opacity: 0.92;
   transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
 }
 
-.floating-cert-card:hover .floating-cert-zoom-pill {
+.milestone-card-media:hover .floating-cert-zoom-pill,
+.topper-polaroid-frame:hover .floating-cert-zoom-pill,
+.topper-cert-preview-card:hover .floating-cert-zoom-pill {
   opacity: 1;
   transform: translateY(-2px);
   background: var(--text-primary);
 }
 
 /* --------------------------------------------------------------------------
-   Milestone 3: Batch Topper Achievement (Integrated Seamlessly)
+   Milestone 3: Batch Topper Featured Milestone (Organic Keepsake, No Box)
    -------------------------------------------------------------------------- */
-.milestone-topper-story {
-  background: linear-gradient(145deg, #ffffff 0%, #faf8f3 100%);
+.milestone-card-topper {
+  background: linear-gradient(150deg, #ffffff 0%, #faf8f3 100%);
   border: 1px solid rgba(201, 154, 76, 0.45);
   box-shadow: 0 16px 42px -6px rgba(201, 154, 76, 0.16), 0 6px 18px -4px rgba(35, 31, 32, 0.06);
 }
 
 .milestone-topper-header {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .topper-title {
-  font-size: clamp(1.55rem, 2.6vw, 1.95rem);
+  font-size: clamp(1.45rem, 2.4vw, 1.8rem);
   color: var(--text-primary);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 
 .topper-desc {
-  font-size: 0.96rem;
-  line-height: 1.6;
+  font-size: 0.94rem;
+  line-height: 1.58;
   color: #4b3d30;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .milestone-topper-hand-note {
   display: inline-block;
   font-family: var(--font-hand);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--accent-rose);
   font-weight: 600;
   transform: rotate(-1deg);
@@ -1436,17 +1319,17 @@ button {
 
 .milestone-topper-dual-showcase {
   display: grid;
-  grid-template-columns: 1.28fr 1fr;
-  gap: 1.75rem;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.25rem;
   align-items: center;
 }
 
 .topper-polaroid-frame {
   position: relative;
   background: #ffffff;
-  padding: 10px 10px 14px;
+  padding: 8px 8px 12px;
   border-radius: var(--radius-md);
-  box-shadow: 0 14px 34px -6px rgba(35, 31, 32, 0.14);
+  box-shadow: 0 12px 30px -6px rgba(35, 31, 32, 0.14);
   border: 1px solid var(--border-medium);
   cursor: pointer;
   transform: rotate(-1.5deg);
@@ -1455,12 +1338,12 @@ button {
 
 .topper-polaroid-frame:hover {
   transform: rotate(0deg) translateY(-4px);
-  box-shadow: 0 22px 45px -6px rgba(35, 31, 32, 0.2);
+  box-shadow: 0 20px 42px -6px rgba(35, 31, 32, 0.2);
 }
 
 .topper-polaroid-img {
   width: 100%;
-  height: 270px;
+  height: 220px;
   object-fit: cover;
   border-radius: 4px;
   display: block;
@@ -1468,10 +1351,10 @@ button {
 
 .topper-polaroid-caption {
   font-family: var(--font-hand);
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   color: var(--text-muted);
   text-align: center;
-  margin-top: 8px;
+  margin-top: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1481,41 +1364,41 @@ button {
 .topper-cert-companion-card {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.85rem;
 }
 
 .topper-cert-preview-card {
   position: relative;
   background: var(--bg-canvas);
   border: 1px solid rgba(201, 154, 76, 0.4);
-  border-radius: var(--radius-lg);
-  padding: 10px;
-  box-shadow: 0 10px 24px -4px rgba(35, 31, 32, 0.1);
+  border-radius: var(--radius-md);
+  padding: 8px;
+  box-shadow: 0 8px 20px -4px rgba(35, 31, 32, 0.1);
   cursor: pointer;
-  transform: rotate(2.2deg);
+  transform: rotate(2deg);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
 .topper-cert-preview-card:hover {
   transform: rotate(0deg) translateY(-4px);
-  box-shadow: 0 18px 36px -4px rgba(35, 31, 32, 0.16);
+  box-shadow: 0 16px 32px -4px rgba(35, 31, 32, 0.16);
 }
 
 .topper-cert-preview-img {
   width: 100%;
-  height: 165px;
+  height: 140px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 4px;
   display: block;
 }
 
 .topper-cert-badge {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   z-index: 2;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
 }
 
 .topper-dual-viewer-btn {
@@ -1524,15 +1407,16 @@ button {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.85rem;
 }
 
-/* Timeline Ending Detail (NO extra penguin) */
+/* Timeline Ending Detail */
 .timeline-ending-card {
   text-align: center;
-  max-width: 500px;
-  margin: 3.5rem auto 0;
-  padding: 2rem 1.75rem;
+  max-width: 480px;
+  margin: 3rem auto 0;
+  padding: 1.85rem 1.65rem;
   background-color: var(--bg-canvas);
   border: 1px dashed var(--border-medium);
   border-radius: var(--radius-xl);
@@ -1545,18 +1429,18 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: rgba(201, 154, 76, 0.15);
+  background: rgba(201, 154, 76, 0.14);
   color: var(--accent-gold);
-  font-size: 1.1rem;
-  margin-bottom: 0.65rem;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .timeline-ending-title {
   font-family: var(--font-serif);
-  font-size: 1.6rem;
+  font-size: 1.45rem;
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 0.35rem;
@@ -1973,26 +1857,32 @@ button {
 }
 
 /* --------------------------------------------------------------------------
-   Pip the Penguin Mascot Guide (Retained & Refined for Warm Paper Look)
+   Pip the Penguin Mascot: Single Persistent Companion throughout the website
    -------------------------------------------------------------------------- */
 .guide {
   position: fixed;
-  right: 20px;
-  bottom: 18px;
+  right: 22px;
+  bottom: 20px;
   z-index: 1000;
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: 8px;
   background: none;
   border: 0;
   padding: 0;
   box-shadow: none;
+  transition: transform 0.65s cubic-bezier(0.34, 1.25, 0.64, 1),
+              right 0.65s cubic-bezier(0.34, 1.25, 0.64, 1),
+              bottom 0.65s cubic-bezier(0.34, 1.25, 0.64, 1),
+              top 0.65s cubic-bezier(0.34, 1.25, 0.64, 1),
+              left 0.65s cubic-bezier(0.34, 1.25, 0.64, 1),
+              opacity 0.35s ease;
 }
 
 .guide-bubble {
   position: relative;
   max-width: 240px;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
   background: #ffffff;
   border: 1px solid var(--border-medium);
   border-radius: 16px 16px 4px 16px;
@@ -2012,13 +1902,6 @@ button {
   opacity: 1;
   transform: none;
   pointer-events: auto;
-}
-
-.guide.hide-in-certs {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: translateY(18px) scale(0.92) !important;
-  transition: opacity 0.3s ease, transform 0.3s ease !important;
 }
 
 .guide-close {
@@ -2046,21 +1929,30 @@ button {
 }
 
 .guide-penguin {
-  width: 66px;
-  height: 66px;
+  width: 68px;
+  height: 68px;
   padding: 0;
   border: 0;
   background: none;
   box-shadow: none;
   cursor: pointer;
-  font-size: 48px;
-  line-height: 66px;
-  text-align: center;
+  position: relative;
   transform-origin: 50% 90%;
-  filter: drop-shadow(0 6px 10px rgba(35, 31, 32, 0.16));
+  filter: drop-shadow(0 6px 12px rgba(35, 31, 32, 0.16));
+  transition: transform 0.3s ease, filter 0.3s ease;
 }
 
-.guide-penguin img {
+/* Subtle floating bobbing outside certificates */
+.guide:not(.guide--in-certs) .guide-penguin {
+  animation: guide-bob 4.5s ease-in-out infinite;
+}
+
+@keyframes guide-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.guide-pip-img {
   width: 100% !important;
   height: 100% !important;
   max-width: none !important;
@@ -2071,6 +1963,14 @@ button {
   background: none;
   box-shadow: none;
   padding: 0;
+  transition: opacity 0.16s ease, transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1);
+  transform-origin: center bottom;
+}
+
+/* Pip Pose Crossfade Transition */
+.guide-pip-img.pip-crossfade-out {
+  opacity: 0.12;
+  transform: scale(0.86) rotate(-4deg);
 }
 
 .guide-penguin:focus-visible,
@@ -2089,6 +1989,39 @@ button {
   30% { transform: translateY(-14px) rotate(-6deg); }
   60% { transform: translateY(0) rotate(4deg); }
   80% { transform: translateY(-4px) rotate(-2deg); }
+}
+
+/* --------------------------------------------------------------------------
+   Pip Companion Transition into Certificates Section (Desktop)
+   -------------------------------------------------------------------------- */
+@media (min-width: 821px) {
+  .guide.guide--in-certs {
+    bottom: auto;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  /* Opposite Left Card: Pip rides on the right side of the central timeline spine */
+  .guide.guide--in-certs[data-side="right"] {
+    left: calc(50% + 28px);
+  }
+
+  /* Opposite Right Card: Pip rides on the left side of the central timeline spine */
+  .guide.guide--in-certs[data-side="left"] {
+    left: calc(50% - 108px);
+  }
+
+  .guide.guide--in-certs .guide-penguin {
+    width: 80px;
+    height: 80px;
+    filter: drop-shadow(0 10px 22px rgba(35, 45, 59, 0.18));
+  }
+}
+
+.guide.guide--in-certs .guide-bubble {
+  display: none !important;
 }
 
 /* Clear any legacy penguin rules */
@@ -2142,121 +2075,67 @@ button {
     font-size: 2.4rem;
   }
 
-  /* Timeline Mobile / Tablet Adaptations */
-  .cert-experience-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+  /* Certificates Timeline Mobile / Tablet Adaptations */
+  .cert-timeline-container {
+    padding-top: 1.25rem;
   }
 
-  .cert-companion-dock {
-    width: 100%;
-    position: sticky;
-    top: 4.2rem;
-    z-index: 90;
+  .cert-timeline-spine {
+    left: 24px;
+    transform: none;
+    top: 24px;
+    bottom: 50px;
   }
 
-  .cert-companion-sticky {
-    position: static;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.55rem 1rem;
-    background: rgba(250, 248, 245, 0.94);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-medium);
-    box-shadow: 0 4px 16px rgba(35, 31, 32, 0.08);
+  .timeline-item-left,
+  .timeline-item-right {
+    width: calc(100% - 54px);
+    margin-left: 54px;
+    margin-right: 0;
+    margin-bottom: 2.75rem;
   }
 
-  .cert-pip-pedestal {
-    width: 44px;
-    height: 44px;
-    margin-bottom: 0;
-    flex-shrink: 0;
+  .timeline-item-left .milestone-node,
+  .timeline-item-right .milestone-node {
+    left: -38px;
+    right: auto;
+    transform: translate(-50%, -50%);
+    top: 32px;
   }
 
-  .persistent-pip-img {
-    width: 42px;
-    height: 42px;
-  }
-
-  .cert-pip-halo {
-    inset: 1px;
-  }
-
-  .cert-pip-speech-bubble {
-    margin-bottom: 0;
-    min-height: auto;
-    width: auto;
-    max-width: 280px;
-    padding: 0.25rem 0.65rem;
-    background: transparent;
-    border: 0;
-    box-shadow: none;
-  }
-
-  .cert-pip-speech-bubble::before {
-    display: none;
-  }
-
-  .cert-pip-speech-text {
-    font-size: 0.95rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .cert-pip-tracker {
-    width: auto;
-    border-top: 0;
-    padding-top: 0;
-    flex-direction: row;
-    gap: 0.65rem;
-  }
-
-  .cert-pip-step-label {
-    display: none;
-  }
-
-  .cert-milestones-column {
-    padding-left: 32px;
-  }
-
-  .cert-timeline-rail {
-    left: 8px;
-    bottom: 60px;
-  }
-
-  .milestone-node {
-    left: 8px;
-  }
-
-  .milestone-inner-grid {
-    grid-template-columns: 1fr;
-    gap: 1.35rem;
-  }
-
-  .milestone-topper-dual-showcase {
-    grid-template-columns: 1fr;
-    gap: 1.35rem;
-  }
-
-  .floating-cert-card.tilt-left,
-  .floating-cert-card.tilt-right,
-  .floating-cert-card.tilt-slight,
+  .milestone-card.tilt-left,
+  .milestone-card.tilt-right,
+  .milestone-card.tilt-slight,
   .topper-polaroid-frame,
   .topper-cert-preview-card {
     transform: none !important;
   }
 
+  .milestone-topper-dual-showcase {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
   .topper-polaroid-img {
-    height: 240px;
+    height: 220px;
   }
 
   .topper-cert-preview-img {
-    height: 155px;
+    height: 145px;
+  }
+
+  /* On mobile: Pip stays docked at bottom-right, scaled down, never obscuring text */
+  .guide.guide--in-certs {
+    right: 18px;
+    bottom: 18px;
+    top: auto;
+    left: auto;
+    transform: none;
+  }
+
+  .guide.guide--in-certs .guide-penguin {
+    width: 58px;
+    height: 58px;
   }
 
   .topper-nav-arrow {
