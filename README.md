@@ -33,12 +33,17 @@ Then open [http://localhost:8000](http://localhost:8000) in your web browser.
 
 ## 🛠️ Sections Included
 
+0. **Personal Signature Intro (Opening Animation)**:
+   - On initial arrival, Pip holding his paintbrush waddles across a clean warm cotton canvas, physically writing **"Safwana"** in cursive calligraphy.
+   - Synchronized stroke-by-stroke animation with an underline flourish and golden star ✦.
+   - Pip reacts proudly (happy eyes and tiny wave) before the overlay smoothly fades into the homepage.
+   - Includes skip button, reduced-motion bypass, and session storage remembrance.
 1. **Hero**:
    - Scrapbook metadata badge: `IMCA '30 • Rajagiri, Kalamessery` + handwritten note `"currently figuring things out" ✦`.
    - Big editorial visual statement for `Safwana Abdul Salam`.
    - Headline: *"Creativity meets code."* with hand-drawn scribble flourish.
    - Warm personal bio and margin note with hand-drawn arrow.
-   - Status chip: `Currently building: Form Friend • Exploring full-stack applications`.
+   - Status chip: `Currently building: EasySeva • Exploring full-stack applications`.
    - Proof tags above the fold: GitHub, LinkedIn, and Resume request links.
    - CTA button: "View my work ↓" with smooth hover lift and arrow animation.
    - Gallery composition: portrait photo with washi tape, delicate botanical sprig, and handwritten caption.
@@ -46,14 +51,31 @@ Then open [http://localhost:8000](http://localhost:8000) in your web browser.
    - **Top row (moves left)**: Python, Java, C (Programming), Canva (Design).
    - **Bottom row (moves right)**: ChatGPT, Claude, Antigravity (AI Tools), MySQL (Database).
    *(Interactive hover pause and subtle tilt; switches to a neat static grid for reduced-motion preferences).*
-3. **Featured Project**: Form Friend editorial magazine spread:
-   - Issue stamp (`Vol. 01 — 2026 // College Team Demo`), tags, narrative description, and `View Demo ↗` link.
+3. **Featured Project**: EasySeva editorial magazine spread:
+   - Issue stamp (`Vol. 01 — 2026 // College Team Project • EasySeva`), tags, narrative description.
+   - Dual actions: `Live Demo ↗` (GitHub Pages) and `GitHub Repo ↗` (pointing to `https://github.com/safwanaasalam/EasySeva`).
    - Side memo cards highlighting **Team Lead** role and **AI-Assisted Prototyping** note.
-4. **Contact**: Open stationery invitation with handwritten prompts, direct email link (`safwanaasalam@gmail.com`), and LinkedIn card.
-5. **Footer**: Editorial colophon with copyright, year script, and handwritten sign-off: *“Crafted with care, curiosity, and code.” ✦*.
-6. **Penguin Mascot Guide ("Pip")**:
+4. **Interactive Timeline & Floating Certificate Gallery ("The journey so far.")**:
+   - Numbered `// 03 • milestones & credentials`.
+   - Title: *"The journey so far."* with subtitle *"A collection of little milestones, new skills and moments I'm proud of."*
+   - Interactive vertical timeline with dynamic scroll-progress filling connecting line.
+   - Organic floating cards that straighten and elevate on hover.
+   - **Chronological Milestones**:
+     1. **September 2025**: *Digital Marketing & Creative Advertising* (RCSS, 3-credit course) with **Pip the Artist**.
+     2. **24 February 2026**: *Foundations of Data Science, AI & Machine Learning* (GT Bharat × RCSS, Star Performer) with **Pip inspecting algorithms**.
+     3. **Academic Year 2025–26 (Special Feature)**: *Academic Excellence · Batch Topper (Second Semester)*.
+        - Framed keepsake ceremony photograph receiving the award from Principal Fr. Dr. Saju M.D.
+        - Overlapping floating certificate card.
+        - Cheering celebratory Pip with gold stars.
+        - Interactive Dual Modal allowing visitors to toggle between the stage ceremony photograph and the official certificate.
+     4. **28 September 2026**: *End-to-End Machine Learning: From Data to Deployment* (40-hour Star Performer, GT Bharat × RCSS) with **Pip holding a diploma**.
+   - **Ending Detail**: *"More milestones to come..."* with **Pip looking up at the stars**.
+5. **Contact**: Open stationery invitation with handwritten prompts, direct email link (`safwanaasalam@gmail.com`), and LinkedIn card.
+6. **Footer**: Editorial colophon with copyright, year script, and handwritten sign-off: *“Crafted with care, curiosity, and code.” ✦*.
+7. **Penguin Mascot Guide ("Pip")**:
    - Fixed in bottom-right corner with a warm paper speech bubble commenting on sections as the visitor scrolls.
    - True transparent mascot image (`images/penguin.png` with 🐧 fallback).
+   - Dedicated lines for the Certifications section.
    - Click Pip for another comment anytime; click × to mute until tapped again.
    - Hop animation and accessible `aria-live="polite"` markup.
 
@@ -64,13 +86,23 @@ Then open [http://localhost:8000](http://localhost:8000) in your web browser.
 ```text
 Portfolio/
 ├── images/
-│   ├── safwana.png   # Portrait photo
-│   ├── penguin.svg   # Custom pastel penguin illustration
-│   └── penguin.png   # Mascot guide image (transparent, tightly cropped)
-├── index.html        # Portfolio markup, kinetic skills ticker & Pip mascot guide
-├── style.css         # Responsive styling, animations & artistic design system
-├── README.md         # Documentation, preview & editing instructions
-└── .gitignore        # Excludes OS metadata (.DS_Store)
+│   ├── cert-academic-excellence.jpg           # Batch topper certificate
+│   ├── cert-batch-topper-ceremony.jpg         # Stage photo receiving award
+│   ├── cert-data-science-ai-ml.jpg            # GT Bharat Data Science & AI certificate
+│   ├── cert-digital-marketing.jpg             # RCSS Digital Marketing certificate
+│   ├── cert-machine-learning-deployment.jpg   # GT Bharat ML Deployment certificate
+│   ├── pip-creative.svg                       # Pip with paintbrush
+│   ├── pip-data.svg                           # Pip with magnifying glass
+│   ├── pip-celebrate.svg                      # Pip cheering excitedly with gold stars
+│   ├── pip-proud.svg                          # Pip holding diploma ribbon
+│   ├── pip-future.svg                         # Pip looking forward to future milestones
+│   ├── safwana.png                            # Portrait photo
+│   ├── penguin.svg                            # Custom pastel penguin illustration
+│   └── penguin.png                            # Mascot guide image (transparent, tightly cropped)
+├── index.html                                 # Portfolio markup, kinetic skills ticker, timeline & Pip mascot
+├── style.css                                  # Responsive styling, animations & artistic design system
+├── README.md                                  # Documentation, preview & editing instructions
+└── .gitignore                                 # Excludes OS metadata (.DS_Store)
 ```
 
 ---

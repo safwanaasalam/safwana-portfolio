@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Safwana Abdul Salam &mdash; Personal Portfolio</title>
-  <meta name="description" content="Portfolio of Safwana Abdul Salam — IMCA student at Rajagiri, Kalamassery and Team Lead for Form Friend. Creativity meets code.">
+  <meta name="description" content="Portfolio of Safwana Abdul Salam — IMCA student at Rajagiri, Kalamassery and Team Lead for EasySeva. Creativity meets code.">
   
   <!-- Google Fonts: Newsreader (Editorial Serif) + Caveat (Handwritten Annotations) + Plus Jakarta Sans (Clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,105 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+  <!-- ============================================================ -->
+  <!-- PERSONAL SIGNATURE INTRO (Pip Writes "Safwana")              -->
+  <!-- ============================================================ -->
+  <aside id="signature-intro" class="signature-intro" aria-label="Intro animation: Pip writes Safwana">
+    <div class="intro-canvas-wrap">
+      
+      <!-- Skip Button -->
+      <button type="button" class="intro-skip-btn" id="intro-skip-btn" aria-label="Skip introduction animation">
+        <span>Skip intro</span>
+        <span class="intro-skip-arrow" aria-hidden="true">&rarr;</span>
+      </button>
+
+      <!-- Signature Stage Container -->
+      <div class="intro-stage" id="intro-stage">
+        <svg id="intro-svg" class="intro-svg" viewBox="0 0 640 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <!-- Ink Gradient: deep espresso charcoal flowing to warm gold and rose blush on the flourish -->
+            <linearGradient id="signature-ink" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#231f20"/>
+              <stop offset="82%" stop-color="#231f20"/>
+              <stop offset="94%" stop-color="#c99a4c"/>
+              <stop offset="100%" stop-color="#cf8a8a"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 1. Tiny Golden Star Flourish at flourish end (blooms on finish) -->
+          <g id="signature-star" class="signature-star" transform="translate(512, 116) scale(0)">
+            <path d="M 0 -9 L 2.5 -2.5 L 9 0 L 2.5 2.5 L 0 9 L -2.5 2.5 L -9 0 L -2.5 -2.5 Z" fill="#c99a4c"/>
+            <circle cx="0" cy="0" r="1.5" fill="#ffffff"/>
+          </g>
+
+          <!-- 2. Pip The Penguin Writer Group (viewBox-native coordinates) -->
+          <!-- Positioned to the left of the stroke; rendered BEFORE the signature path so ink is in the foreground -->
+          <g id="intro-pip-group" class="intro-pip-group" transform="translate(106, 18.5) scale(0.72)">
+            <!-- Drop shadow under Pip -->
+            <ellipse cx="58" cy="122" rx="28" ry="4.5" fill="#1e242b" opacity="0.08"/>
+            <!-- Feet -->
+            <path d="M 40 114 C 34 114, 32 121, 40 123 C 46 124, 50 119, 47 114 Z" fill="#CFC987"/>
+            <path d="M 76 114 C 82 114, 84 121, 76 123 C 70 124, 66 119, 69 114 Z" fill="#CFC987"/>
+            <!-- Body -->
+            <path d="M 58 34 C 39 34, 28 52, 28 79 C 28 103, 40 116, 58 116 C 76 116, 88 103, 88 79 C 88 52, 77 34, 58 34 Z" fill="#232d3b"/>
+            <!-- Left Balancing/Waving Flipper -->
+            <path id="pip-left-flipper" d="M 31 73 C 21 66, 13 59, 11 65 C 9 72, 20 83, 31 86 Z" fill="#232d3b"/>
+            <!-- Tummy -->
+            <path d="M 58 54 C 44 54, 37 67, 37 86 C 37 103, 45 111, 58 111 C 71 111, 79 103, 79 86 C 79 67, 72 54, 58 54 Z" fill="#ffffff"/>
+            <path d="M 58 57 C 48 57, 41 68, 41 85 C 41 99, 47 107, 58 107 C 69 107, 75 99, 75 85 C 75 68, 68 57, 58 57 Z" fill="#f4f7fb"/>
+            <!-- Cheeks -->
+            <ellipse cx="44" cy="73" rx="5" ry="3.5" fill="#E9C6CE" opacity="0.95"/>
+            <ellipse cx="72" cy="73" rx="5" ry="3.5" fill="#E9C6CE" opacity="0.95"/>
+            <!-- Beak -->
+            <path d="M 52 68 C 52 68, 58 76, 64 68 C 62 66, 54 66, 52 68 Z" fill="#CFC987"/>
+            <!-- Focused Writing Eyes (looking down-right toward brush tip) -->
+            <g id="pip-eyes-writing">
+              <ellipse cx="48" cy="65" rx="3.5" ry="4.5" fill="#1e242b"/>
+              <circle cx="49" cy="66" r="1.3" fill="#ffffff"/>
+              <ellipse cx="68" cy="65" rx="3.5" ry="4.5" fill="#1e242b"/>
+              <circle cx="69" cy="66" r="1.3" fill="#ffffff"/>
+            </g>
+            <!-- Happy Closed Eyes (^ ^) on finish -->
+            <g id="pip-eyes-happy" style="display:none;">
+              <path d="M 44 65 C 46 61, 51 61, 53 65" stroke="#1e242b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M 64 65 C 66 61, 71 61, 73 65" stroke="#1e242b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </g>
+            <!-- Beanie -->
+            <path d="M 38 42 C 41 26, 75 26, 78 42 Z" fill="#C38FAD"/>
+            <rect x="35" y="39" width="46" height="7" rx="3.5" fill="#9BB27B"/>
+            <circle cx="58" cy="24" r="5.5" fill="#E9C6CE"/>
+            <!-- Scarf -->
+            <path d="M 35 79 C 43 83, 73 83, 81 79 C 83 84, 81 88, 77 89 C 65 92, 51 92, 39 89 C 35 88, 33 84, 35 79 Z" fill="#C38FAD"/>
+            <path d="M 41 86 L 43 102 C 43 104, 51 104, 51 102 L 51 88 Z" fill="#C38FAD"/>
+            <line x1="41.5" y1="94" x2="50.5" y2="94" stroke="#C7D7E7" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="42" y1="99" x2="50" y2="99" stroke="#E9C6CE" stroke-width="2" stroke-linecap="round"/>
+            <!-- Right Flipper Reaching Forward Holding Paintbrush -->
+            <path d="M 82 72 C 92 76, 95 86, 88 93 C 83 95, 80 88, 80 78 Z" fill="#232d3b"/>
+            <!-- Paintbrush: stick, ferrule, and rose tip at local (100, 65) -->
+            <path d="M 78 86 L 95 68 L 98 70 L 81 88 Z" fill="#c99a4c"/>
+            <path d="M 95 68 L 98 64 L 101 66 L 98 70 Z" fill="#333333"/>
+            <path d="M 98 64 C 99 62, 102 63, 102 65 C 102 67, 100 66, 98 64 Z" fill="#cf8a8a"/>
+            <circle cx="100" cy="65" r="2.5" fill="#cf8a8a"/>
+          </g>
+
+          <!-- 3. Handwritten "Safwana" Path (Foreground: immediately readable, unmistakable S) -->
+          <path id="signature-path" class="signature-path" 
+            fill="none" 
+            stroke="url(#signature-ink)" 
+            stroke-width="5" 
+            stroke-linecap="round" 
+            stroke-linejoin="round"
+            d="M 176,64 C 162,54 144,58 140,72 C 136,86 154,98 164,108 C 174,118 176,130 166,138 C 156,144 142,138 142,126 C 142,118 154,122 170,126 C 180,128 190,122 198,120 C 208,116 216,106 224,106 C 216,106 206,114 206,124 C 206,134 214,138 224,136 C 232,134 236,126 236,118 L 236,136 C 236,139 242,136 248,126 C 256,114 264,66 270,54 C 274,46 268,44 264,52 C 258,68 254,114 252,162 C 250,174 256,172 260,162 C 266,146 266,132 276,124 C 282,120 286,136 292,138 C 298,138 304,118 308,116 C 312,116 316,136 322,138 C 328,138 334,120 340,116 C 346,112 354,106 362,106 C 354,106 346,114 346,124 C 346,134 354,138 364,136 C 372,134 376,126 376,118 L 376,136 C 376,139 382,136 388,126 C 394,116 398,108 404,106 C 408,106 406,124 406,136 C 406,139 412,118 420,108 C 426,106 428,120 428,136 C 428,139 432,134 438,126 C 444,116 452,106 460,106 C 452,106 444,114 444,124 C 444,134 452,138 462,136 C 470,134 474,126 474,118 L 474,136 C 480,140 492,134 502,120"
+          />
+        </svg>
+      </div>
+
+      <!-- Subtle tiny subtitle -->
+      <p class="intro-caption font-hand" id="intro-caption">"crafting personal web spaces" ✦</p>
+
+    </div>
+  </aside>
 
   <!-- ============================================================ -->
   <!-- NAVIGATION BAR (Airy & Editorial)                            -->
@@ -29,6 +128,7 @@
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#certificates" class="nav-link">Certificates</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
@@ -72,7 +172,7 @@
             <div id="about" class="hero-about-block">
               <!-- Rewritten Personal Bio -->
               <p class="hero-bio">
-                Team Lead on <strong>Form Friend</strong> &mdash; a demo web app simplifying government document requirements for citizens before office visits. Focused on building clean, purposeful web experiences with modern tools and thoughtful design.
+                Team Lead on <strong>EasySeva</strong> &mdash; a bilingual public-services guide helping citizens navigate Kerala government document requirements before office visits. Focused on building clean, purposeful web experiences with modern tools and thoughtful design.
               </p>
 
               <!-- Margin Hand Note with Arrow -->
@@ -87,7 +187,7 @@
               <div class="currently-building-row">
                 <span class="pulse-indicator" aria-hidden="true"></span>
                 <span class="currently-building-text">
-                  <strong>Currently building:</strong> Form Friend &bull; Exploring full-stack applications
+                  <strong>Currently building:</strong> EasySeva &bull; Exploring full-stack applications
                 </span>
               </div>
 
@@ -236,7 +336,7 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- FEATURED PROJECT SECTION (Form Friend — Editorial Spread)    -->
+    <!-- FEATURED PROJECT SECTION (EasySeva — Editorial Spread)       -->
     <!-- ============================================================ -->
     <section id="projects" class="project-section">
       <span id="project"></span>
@@ -251,29 +351,41 @@
         <article class="project-editorial-card">
           <!-- Issue Header Bar -->
           <div class="project-issue-bar">
-            <span class="project-issue-label">Vol. 01 &mdash; 2026 // College Team Demo</span>
+            <span class="project-issue-label">Vol. 01 &mdash; 2026 // College Team Project &bull; EasySeva</span>
             <div class="project-pill-tags">
+              <span class="project-tag-pill">Bilingual Service</span>
               <span class="project-tag-pill">AI-Assisted Prototyping</span>
-              <span class="project-tag-pill">Citizen Service</span>
+              <span class="project-tag-pill">Citizen Guide</span>
             </div>
           </div>
 
           <div class="project-editorial-grid">
             <!-- Left Info Column -->
             <div class="project-main-col">
-              <h3 class="project-title font-serif">Form Friend</h3>
+              <h3 class="project-title font-serif">EasySeva</h3>
               <p class="project-lead-desc">
-                A demo website that helps users check which documents may be needed for a government service before visiting an office. Designed to reduce confusion, eliminate repeat visits, and make citizen interactions simpler and stress-free.
+                A bilingual (English / Malayalam) citizen public-services information guide that helps people check required documents, eligibility criteria, Akshaya service charges, and processing timelines for Kerala government services before visiting an office.
               </p>
 
               <div class="project-btn-wrap">
                 <a 
-                  href="https://bespoke-tarsier-9dc25c.netlify.app" 
+                  href="https://safwanaasalam.github.io/EasySeva/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   class="btn btn-primary"
                 >
-                  View Demo <span class="arrow-external" aria-hidden="true">&nearr;</span>
+                  Live Demo <span class="arrow-external" aria-hidden="true">&nearr;</span>
+                </a>
+                <a 
+                  href="https://github.com/safwanaasalam/EasySeva" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="btn btn-secondary"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-right: 0.35rem; vertical-align: -2px;">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                  </svg>
+                  GitHub Repo <span class="arrow-external" aria-hidden="true">&nearr;</span>
                 </a>
               </div>
             </div>
@@ -307,13 +419,297 @@
     </section>
 
     <!-- ============================================================ -->
+    <!-- CERTIFICATIONS & HONORS: INTERACTIVE TIMELINE & GALLERY      -->
+    <!-- ============================================================ -->
+    <section id="certificates" class="certificates-section">
+      <div class="container">
+        
+        <!-- Section Introduction -->
+        <div class="cert-section-header">
+          <!-- Artistic Doodle Stars -->
+          <svg class="cert-header-doodle cert-header-doodle-left" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <svg class="cert-header-doodle cert-header-doodle-right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+
+          <span class="section-eyebrow font-hand">// 03 &bull; milestones &amp; credentials</span>
+          <h2 class="section-title font-serif">The journey so far.</h2>
+          <p class="section-subtitle">A collection of little milestones, new skills and moments I'm proud of.</p>
+        </div>
+
+        <!-- Experience Layout: Persistent Single Pip Companion (Left) + Vertical Storyline (Right) -->
+        <div class="cert-experience-layout" id="cert-experience-layout">
+          
+          <!-- Persistent Companion Dock: EXACTLY ONE Pip on screen throughout the section -->
+          <aside class="cert-companion-dock" aria-label="Pip your milestone companion">
+            <div class="cert-companion-sticky" id="cert-companion-sticky">
+              <div class="cert-pip-pedestal">
+                <div class="cert-pip-halo" aria-hidden="true"></div>
+                <img 
+                  id="persistent-pip-img" 
+                  src="images/pip-creative.svg" 
+                  alt="Pip the penguin milestone guide" 
+                  class="persistent-pip-img"
+                >
+              </div>
+
+              <!-- Animated Pip Speech Bubble -->
+              <div class="cert-pip-speech-bubble" id="persistent-pip-speech" aria-live="polite">
+                <span class="cert-pip-speech-text font-hand" id="persistent-pip-speech-text">"creativity meets strategy!" ✦</span>
+              </div>
+
+              <!-- Dynamic Progress Tracker -->
+              <div class="cert-pip-tracker">
+                <span class="cert-pip-step-label font-sans" id="persistent-pip-step">Milestone 01 of 04</span>
+                <div class="cert-pip-dots" aria-hidden="true">
+                  <span class="cert-pip-dot active" data-index="0" title="Milestone 1"></span>
+                  <span class="cert-pip-dot" data-index="1" title="Milestone 2"></span>
+                  <span class="cert-pip-dot" data-index="2" title="Milestone 3"></span>
+                  <span class="cert-pip-dot" data-index="3" title="Milestone 4"></span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Timeline & Milestones Column -->
+          <div class="cert-milestones-column" id="cert-milestones-column">
+            
+            <!-- Dedicated Vertical Timeline Rail with Animated Fill (never overlaps text or cards) -->
+            <div class="cert-timeline-rail" id="cert-timeline-rail" aria-hidden="true">
+              <div class="cert-timeline-rail-fill" id="cert-timeline-rail-fill"></div>
+            </div>
+
+            <!-- MILESTONE 1 (September 2025): Digital Marketing & Creative Advertising -->
+            <article class="milestone-story-card" id="milestone-1" data-pose="creative">
+              <div class="milestone-node milestone-node-rose" aria-hidden="true"></div>
+              
+              <div class="milestone-inner-grid">
+                <!-- Floating Certificate Card -->
+                <div class="milestone-media-wrap">
+                  <div class="floating-cert-card tilt-left" onclick="openCertModal('images/cert-digital-marketing.jpg', 'Digital Marketing & Creative Advertising — 3-Credit Multi-Disciplinary Course, Rajagiri College of Social Sciences')">
+                    <span class="washi-tape-strip" aria-hidden="true"></span>
+                    <div class="floating-cert-media">
+                      <img 
+                        src="images/cert-digital-marketing.jpg" 
+                        alt="Digital Marketing and Creative Advertising Certificate" 
+                        class="floating-cert-img" 
+                        loading="lazy"
+                      >
+                      <span class="floating-cert-zoom-pill font-sans">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        View certificate &nearr;
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Unified Narrative & Metadata -->
+                <div class="milestone-content-wrap">
+                  <div class="milestone-meta-row">
+                    <span class="milestone-date-pill">September 2025</span>
+                    <span class="cert-badge badge-rose">Creative Course &bull; 3 Credits</span>
+                  </div>
+                  <h3 class="milestone-title font-serif">Digital Marketing &amp; Creative Advertising</h3>
+                  <p class="milestone-desc">
+                    A 3-credit multidisciplinary curriculum exploring creative campaign design, audience engagement strategies, and brand storytelling to connect authentic ideas with audiences.
+                  </p>
+                  <div class="milestone-footer">
+                    <span class="milestone-org">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
+                      Rajagiri College of Social Sciences
+                    </span>
+                    <button type="button" class="milestone-inspect-btn font-sans" onclick="openCertModal('images/cert-digital-marketing.jpg', 'Digital Marketing & Creative Advertising — 3-Credit Multi-Disciplinary Course, Rajagiri College of Social Sciences')">
+                      Inspect &nearr;
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- MILESTONE 2 (24 February 2026): Foundations of Data Science, AI & ML -->
+            <article class="milestone-story-card" id="milestone-2" data-pose="data">
+              <div class="milestone-node milestone-node-blue" aria-hidden="true"></div>
+
+              <div class="milestone-inner-grid">
+                <!-- Floating Certificate Card -->
+                <div class="milestone-media-wrap">
+                  <div class="floating-cert-card tilt-right" onclick="openCertModal('images/cert-data-science-ai-ml.jpg', 'Foundations of Data Science, AI & Machine Learning — Star Performer, Grant Thornton Bharat')">
+                    <span class="washi-tape-strip" aria-hidden="true"></span>
+                    <div class="floating-cert-media">
+                      <img 
+                        src="images/cert-data-science-ai-ml.jpg" 
+                        alt="Foundations of Data Science, AI & Machine Learning Certificate" 
+                        class="floating-cert-img" 
+                        loading="lazy"
+                      >
+                      <span class="floating-cert-zoom-pill font-sans">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        View certificate &nearr;
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Unified Narrative & Metadata -->
+                <div class="milestone-content-wrap">
+                  <div class="milestone-meta-row">
+                    <span class="milestone-date-pill">24 February 2026</span>
+                    <span class="cert-badge badge-blue">Star Performer &bull; GT Bharat</span>
+                  </div>
+                  <h3 class="milestone-title font-serif">Foundations of Data Science, AI &amp; Machine Learning</h3>
+                  <p class="milestone-desc">
+                    Comprehensive professional program delivered by Grant Thornton Bharat covering foundational data analysis, exploratory modeling, predictive machine learning, and AI algorithms.
+                  </p>
+                  <div class="milestone-footer">
+                    <span class="milestone-org">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                      Grant Thornton Bharat &times; RCSS
+                    </span>
+                    <button type="button" class="milestone-inspect-btn font-sans" onclick="openCertModal('images/cert-data-science-ai-ml.jpg', 'Foundations of Data Science, AI & Machine Learning — Star Performer, Grant Thornton Bharat')">
+                      Inspect &nearr;
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- MILESTONE 3 (Academic Year 2025–26): BATCH TOPPER SPECIAL FEATURE -->
+            <!-- Seamlessly integrated into timeline: NO heavy rectangular border box -->
+            <article class="milestone-story-card milestone-topper-story" id="milestone-3" data-pose="celebrate">
+              <div class="milestone-node milestone-node-gold" aria-hidden="true"></div>
+
+              <div class="milestone-topper-header">
+                <div class="milestone-meta-row">
+                  <span class="milestone-date-pill pill-gold">Academic Year 2025–26</span>
+                  <span class="cert-badge badge-gold">Rank 1 &bull; Batch Topper</span>
+                  <span class="cert-badge badge-gold">Academic Excellence</span>
+                </div>
+                <h3 class="milestone-title topper-title font-serif">Academic Excellence &bull; Batch Topper</h3>
+                <p class="milestone-desc topper-desc">
+                  Honored with the 1st Rank (Batch Topper) in Semester Second of the Integrated MCA program (Batch 2025–30) at Rajagiri College of Social Sciences.
+                </p>
+                <span class="milestone-topper-hand-note font-hand">"A proud milestone in my academic journey ✳"</span>
+              </div>
+
+              <!-- Keepsake Dual Showcase: Ceremony Photograph + Overlapping Certificate Card -->
+              <div class="milestone-topper-dual-showcase">
+                <!-- Stage Ceremony Photo Frame -->
+                <div class="topper-polaroid-frame" onclick="openTopperModal(0)" title="Click to view stage ceremony photo &amp; certificate">
+                  <img 
+                    src="images/cert-batch-topper-ceremony.jpg" 
+                    alt="Safwana receiving the Batch Topper award from Principal Fr. Dr. Saju M.D. at Rajagiri College of Social Sciences" 
+                    class="topper-polaroid-img" 
+                    loading="lazy"
+                  >
+                  <p class="topper-polaroid-caption font-hand">
+                    <span>Receiving award from Principal Fr. Dr. Saju M.D. &bull; RCSS</span>
+                    <span aria-hidden="true">&nearr;</span>
+                  </p>
+                  <span class="floating-cert-zoom-pill font-sans">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    Ceremony Photo &nearr;
+                  </span>
+                </div>
+
+                <!-- Overlapping Certificate Card & Dual Viewer Launcher -->
+                <div class="topper-cert-companion-card">
+                  <div class="topper-cert-preview-card" onclick="openTopperModal(1)" title="Click to inspect official Batch Topper certificate">
+                    <span class="cert-badge badge-gold topper-cert-badge">Official Certificate ✦</span>
+                    <img 
+                      src="images/cert-academic-excellence.jpg" 
+                      alt="Official Academic Excellence Batch Topper Certificate" 
+                      class="topper-cert-preview-img" 
+                      loading="lazy"
+                    >
+                    <span class="floating-cert-zoom-pill font-sans">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                      Certificate &nearr;
+                    </span>
+                  </div>
+
+                  <button 
+                    type="button" 
+                    class="btn btn-secondary topper-dual-viewer-btn" 
+                    onclick="openTopperModal(0)"
+                  >
+                    <span>View Ceremony &amp; Certificate Viewer</span>
+                    <span class="arrow-external" aria-hidden="true">&nearr;</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- MILESTONE 4 (28 September 2026): End-to-End ML Deployment -->
+            <article class="milestone-story-card" id="milestone-4" data-pose="proud">
+              <div class="milestone-node milestone-node-blue" aria-hidden="true"></div>
+
+              <div class="milestone-inner-grid">
+                <!-- Floating Certificate Card -->
+                <div class="milestone-media-wrap">
+                  <div class="floating-cert-card tilt-slight" onclick="openCertModal('images/cert-machine-learning-deployment.jpg', 'End-to-End Machine Learning: From Data to Deployment (40 hours) — Star Performer, Grant Thornton Bharat')">
+                    <span class="washi-tape-strip" aria-hidden="true"></span>
+                    <div class="floating-cert-media">
+                      <img 
+                        src="images/cert-machine-learning-deployment.jpg" 
+                        alt="End-to-End Machine Learning: From Data to Deployment Certificate" 
+                        class="floating-cert-img" 
+                        loading="lazy"
+                      >
+                      <span class="floating-cert-zoom-pill font-sans">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        View certificate &nearr;
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Unified Narrative & Metadata -->
+                <div class="milestone-content-wrap">
+                  <div class="milestone-meta-row">
+                    <span class="milestone-date-pill">28 September 2026</span>
+                    <span class="cert-badge badge-blue">Star Performer &bull; 40 Hours</span>
+                  </div>
+                  <h3 class="milestone-title font-serif">End-to-End Machine Learning: Data to Deployment</h3>
+                  <p class="milestone-desc">
+                    40-hour hands-on program covering end-to-end data pipelines, model optimization, evaluation frameworks, API containerization, and production deployment lifecycle.
+                  </p>
+                  <div class="milestone-footer">
+                    <span class="milestone-org">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                      Grant Thornton Bharat &times; RCSS
+                    </span>
+                    <button type="button" class="milestone-inspect-btn font-sans" onclick="openCertModal('images/cert-machine-learning-deployment.jpg', 'End-to-End Machine Learning: From Data to Deployment (40 hours) — Star Performer, Grant Thornton Bharat')">
+                      Inspect &nearr;
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ENDING DETAIL: More milestones to come... (Clean closing note, NO extra penguin) -->
+            <div class="timeline-ending-card" id="milestone-ending" data-pose="future">
+              <div class="ending-star-badge" aria-hidden="true">✦</div>
+              <h4 class="timeline-ending-title font-serif">More milestones in the making...</h4>
+              <p class="timeline-ending-sub font-hand">"always learning, experimenting &amp; growing" ✦</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
     <!-- CONTACT SECTION (Stationery Invitation)                      -->
     <!-- ============================================================ -->
     <section id="contact" class="contact-section">
       <div class="container">
         
         <div class="section-heading-group">
-          <span class="section-eyebrow font-hand">// 03 &bull; open inbox</span>
+          <span class="section-eyebrow font-hand">// 04 &bull; open inbox</span>
           <h2 class="section-title font-serif">Let’s Connect</h2>
           <p class="section-subtitle">Whether you have a question, an interesting project idea, or just want to chat about tech &amp; design &mdash; my inbox is always open.</p>
         </div>
@@ -374,6 +770,305 @@
   </script>
 
   <!-- ============================================================ -->
+  <!-- CERTIFICATE LIGHTBOX MODAL (Single Certificate)              -->
+  <!-- ============================================================ -->
+  <div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-label="Certificate Preview" onclick="handleCertModalBackdrop(event)">
+    <div class="cert-modal-dialog">
+      <button type="button" class="cert-modal-close" id="cert-modal-close" onclick="closeCertModal()" aria-label="Close certificate preview">&times;</button>
+      <div class="cert-modal-img-wrap">
+        <img id="cert-modal-img" class="cert-modal-img" src="" alt="Certificate full preview">
+      </div>
+      <p id="cert-modal-caption" class="cert-modal-caption font-serif"></p>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- BATCH TOPPER DUAL LIGHTBOX MODAL (Photo & Certificate)       -->
+  <!-- ============================================================ -->
+  <div id="topper-modal" class="cert-modal" role="dialog" aria-modal="true" aria-label="Batch Topper Achievement Viewer" onclick="handleTopperModalBackdrop(event)">
+    <div class="cert-modal-dialog">
+      <button type="button" class="cert-modal-close" id="topper-modal-close" onclick="closeTopperModal()" aria-label="Close award viewer">&times;</button>
+      
+      <!-- Switcher Tabs -->
+      <div class="topper-modal-tabs" role="tablist">
+        <button type="button" class="topper-modal-tab active" id="topper-tab-0" onclick="setTopperSlide(0)" role="tab" aria-selected="true">
+          <span>📷 Award Ceremony Photo</span>
+        </button>
+        <button type="button" class="topper-modal-tab" id="topper-tab-1" onclick="setTopperSlide(1)" role="tab" aria-selected="false">
+          <span>📜 Official Certificate</span>
+        </button>
+      </div>
+
+      <!-- Prev / Next navigation arrows -->
+      <button type="button" class="topper-nav-arrow topper-nav-prev" onclick="prevTopperSlide()" aria-label="Previous view">&#10094;</button>
+      <button type="button" class="topper-nav-arrow topper-nav-next" onclick="nextTopperSlide()" aria-label="Next view">&#10095;</button>
+
+      <div class="cert-modal-img-wrap">
+        <img id="topper-modal-img" class="cert-modal-img" src="images/cert-batch-topper-ceremony.jpg" alt="Award Ceremony Photo">
+      </div>
+      <p id="topper-modal-caption" class="cert-modal-caption font-serif"></p>
+    </div>
+  </div>
+
+  <script>
+    // Certificate Single Lightbox Handlers
+    function openCertModal(src, caption) {
+      var modal = document.getElementById('cert-modal');
+      var img = document.getElementById('cert-modal-img');
+      var cap = document.getElementById('cert-modal-caption');
+      if (!modal || !img || !cap) return;
+      img.src = src;
+      img.alt = caption || 'Certificate full preview';
+      cap.textContent = caption || '';
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      var closeBtn = document.getElementById('cert-modal-close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeCertModal() {
+      var modal = document.getElementById('cert-modal');
+      if (!modal) return;
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      var img = document.getElementById('cert-modal-img');
+      if (img) img.src = '';
+    }
+
+    function handleCertModalBackdrop(e) {
+      if (e.target && (e.target.id === 'cert-modal' || e.target.classList.contains('cert-modal-dialog'))) {
+        closeCertModal();
+      }
+    }
+
+    // Batch Topper Dual Modal State & Handlers
+    var topperSlides = [
+      {
+        src: "images/cert-batch-topper-ceremony.jpg",
+        alt: "Safwana receiving the Batch Topper award on stage from Principal Fr. Dr. Saju M.D. at RCSS",
+        caption: "Receiving the Batch Topper award on stage from Principal Fr. Dr. Saju M.D. at Rajagiri College of Social Sciences (Autonomous)."
+      },
+      {
+        src: "images/cert-academic-excellence.jpg",
+        alt: "Academic Excellence Certificate — Batch Topper, Semester II, Integrated MCA",
+        caption: "Academic Excellence Certificate — Awarded for securing the Batch Topper position in Semester Second, Integrated MCA (Batch 2025–30), Academic Year 2025–26."
+      }
+    ];
+    var currentTopperIndex = 0;
+
+    function openTopperModal(index) {
+      currentTopperIndex = (typeof index === 'number') ? index : 0;
+      var modal = document.getElementById('topper-modal');
+      if (!modal) return;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      setTopperSlide(currentTopperIndex);
+      var closeBtn = document.getElementById('topper-modal-close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function setTopperSlide(index) {
+      currentTopperIndex = (index + topperSlides.length) % topperSlides.length;
+      var img = document.getElementById('topper-modal-img');
+      var cap = document.getElementById('topper-modal-caption');
+      var tab0 = document.getElementById('topper-tab-0');
+      var tab1 = document.getElementById('topper-tab-1');
+      if (!img || !cap) return;
+      
+      img.style.opacity = '0.35';
+      setTimeout(function () {
+        img.src = topperSlides[currentTopperIndex].src;
+        img.alt = topperSlides[currentTopperIndex].alt;
+        cap.textContent = topperSlides[currentTopperIndex].caption;
+        img.style.opacity = '1';
+      }, 100);
+
+      if (tab0 && tab1) {
+        tab0.classList.toggle('active', currentTopperIndex === 0);
+        tab0.setAttribute('aria-selected', currentTopperIndex === 0 ? 'true' : 'false');
+        tab1.classList.toggle('active', currentTopperIndex === 1);
+        tab1.setAttribute('aria-selected', currentTopperIndex === 1 ? 'true' : 'false');
+      }
+    }
+
+    function prevTopperSlide() {
+      setTopperSlide(currentTopperIndex - 1);
+    }
+
+    function nextTopperSlide() {
+      setTopperSlide(currentTopperIndex + 1);
+    }
+
+    function closeTopperModal() {
+      var modal = document.getElementById('topper-modal');
+      if (!modal) return;
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function handleTopperModalBackdrop(e) {
+      if (e.target && (e.target.id === 'topper-modal' || e.target.classList.contains('cert-modal-dialog'))) {
+        closeTopperModal();
+      }
+    }
+
+    // Modal Keyboard Shortcuts
+    document.addEventListener('keydown', function (e) {
+      var topperModal = document.getElementById('topper-modal');
+      var certModal = document.getElementById('cert-modal');
+      if (e.key === 'Escape') {
+        if (topperModal && topperModal.classList.contains('active')) closeTopperModal();
+        if (certModal && certModal.classList.contains('active')) closeCertModal();
+      } else if (topperModal && topperModal.classList.contains('active')) {
+        if (e.key === 'ArrowLeft') prevTopperSlide();
+        else if (e.key === 'ArrowRight') nextTopperSlide();
+      }
+    });
+
+    // Timeline Scroll Progress & Single Persistent Pip Pose Controller
+    (function () {
+      var timelineRail = document.getElementById('cert-timeline-rail');
+      var timelineFill = document.getElementById('cert-timeline-rail-fill');
+      var milestonesCol = document.getElementById('cert-milestones-column');
+      var certsSection = document.getElementById('certificates');
+      var guide = document.getElementById('guide');
+      var pipImg = document.getElementById('persistent-pip-img');
+      var pipSpeechText = document.getElementById('persistent-pip-speech-text');
+      var pipStep = document.getElementById('persistent-pip-step');
+      var pipDots = document.querySelectorAll('.cert-pip-dot');
+
+      // Preload all 5 Pip poses for instant, flicker-free crossfades
+      var pipPoses = {
+        creative: {
+          src: 'images/pip-creative.svg',
+          alt: 'Pip the penguin holding an art brush',
+          speech: '"creativity meets strategy!" ✦',
+          step: 'Milestone 01 of 04',
+          dot: 0
+        },
+        data: {
+          src: 'images/pip-data.svg',
+          alt: 'Pip the penguin inspecting data',
+          speech: '"inspecting the data models!" ✦',
+          step: 'Milestone 02 of 04',
+          dot: 1
+        },
+        celebrate: {
+          src: 'images/pip-celebrate.svg',
+          alt: 'Pip the penguin cheering excitedly',
+          speech: '"Batch Topper! Rank 1 in Sem 2!" ✦',
+          step: 'Milestone 03 of 04',
+          dot: 2
+        },
+        proud: {
+          src: 'images/pip-proud.svg',
+          alt: 'Pip the penguin holding his diploma',
+          speech: '"diploma in hand & deploying!" ✦',
+          step: 'Milestone 04 of 04',
+          dot: 3
+        },
+        future: {
+          src: 'images/pip-future.svg',
+          alt: 'Pip the penguin looking forward to what\'s next',
+          speech: '"more adventures ahead!" ✦',
+          step: 'The Journey Continues',
+          dot: 3
+        }
+      };
+
+      // Preload images into memory
+      Object.keys(pipPoses).forEach(function (key) {
+        var img = new Image();
+        img.src = pipPoses[key].src;
+      });
+
+      var currentPose = 'creative';
+
+      function setPipPose(poseKey) {
+        if (currentPose === poseKey || !pipPoses[poseKey]) return;
+        currentPose = poseKey;
+        var pose = pipPoses[poseKey];
+
+        if (pipImg) {
+          pipImg.classList.add('pip-pose-transition');
+          setTimeout(function () {
+            pipImg.src = pose.src;
+            pipImg.alt = pose.alt;
+            pipImg.classList.remove('pip-pose-transition');
+          }, 150);
+        }
+
+        if (pipSpeechText) {
+          pipSpeechText.style.opacity = '0';
+          setTimeout(function () {
+            pipSpeechText.textContent = pose.speech;
+            pipSpeechText.style.opacity = '1';
+          }, 150);
+        }
+
+        if (pipStep) {
+          pipStep.textContent = pose.step;
+        }
+
+        if (pipDots && pipDots.length) {
+          pipDots.forEach(function (dot, idx) {
+            dot.classList.toggle('active', idx === pose.dot);
+          });
+        }
+      }
+
+      // Hide bottom-right corner Pip (#guide) while in #certificates so ONLY ONE Pip is visible
+      if (certsSection && guide && 'IntersectionObserver' in window) {
+        var guideObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              guide.classList.add('hide-in-certs');
+              guide.classList.remove('show');
+            } else {
+              guide.classList.remove('hide-in-certs');
+            }
+          });
+        }, { rootMargin: '-6% 0px -6% 0px', threshold: 0.05 });
+        guideObserver.observe(certsSection);
+      }
+
+      // Milestone Intersection Observer for Pose Switching
+      var milestoneElements = document.querySelectorAll('.milestone-story-card, .timeline-ending-card');
+      if (milestoneElements.length && 'IntersectionObserver' in window) {
+        var milestoneObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var pose = entry.target.getAttribute('data-pose');
+              if (pose) setPipPose(pose);
+              entry.target.classList.add('active');
+            }
+          });
+        }, { rootMargin: '-20% 0px -40% 0px', threshold: 0.1 });
+
+        milestoneElements.forEach(function (el) {
+          milestoneObserver.observe(el);
+        });
+      }
+
+      // Timeline Rail Scroll Progress
+      function updateTimelineProgress() {
+        if (!milestonesCol || !timelineFill) return;
+        var rect = milestonesCol.getBoundingClientRect();
+        var windowHeight = window.innerHeight;
+        var start = windowHeight * 0.72;
+        var totalDist = rect.height;
+        var scrolled = start - rect.top;
+        var pct = Math.max(0, Math.min(100, (scrolled / totalDist) * 100));
+        timelineFill.style.height = pct + '%';
+      }
+
+      window.addEventListener('scroll', updateTimelineProgress, { passive: true });
+      window.addEventListener('resize', updateTimelineProgress, { passive: true });
+      updateTimelineProgress();
+    })();
+  </script>
+
+  <!-- ============================================================ -->
   <!-- PIP THE PENGUIN MASCOT GUIDE (Interactive Tour Guide)        -->
   <!-- ============================================================ -->
   <div class="guide" id="guide" aria-live="polite">
@@ -409,6 +1104,11 @@
           "The good stuff. Click around, she won\u2019t mind.",
           "Every one of these started as a rough idea."
         ],
+        certificates: [
+          "Proof that she studies hard! Batch Topper in MCA.",
+          "Data science, machine learning, and creative design.",
+          "Click any certificate to inspect it up close."
+        ],
         contact: [
           "Say hi! She replies faster than I do, and I\u2019m a penguin.",
           "Got an idea? She likes those."
@@ -427,6 +1127,7 @@
         skills: "skills",
         project: "projects",
         projects: "projects",
+        certificates: "certificates",
         contact: "contact",
         bottom: "bottom",
         bye: "bottom"
@@ -475,7 +1176,7 @@
         });
       }, { rootMargin: "-45% 0px -50% 0px" });
 
-      ["top", "about", "skills", "projects", "contact"].forEach(function (id) {
+      ["top", "about", "skills", "projects", "certificates", "contact"].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) io.observe(el);
       });
@@ -502,6 +1203,148 @@
 
       // first hello
       setTimeout(function () { setSection("hero"); }, 1300);
+    })();
+  </script>
+
+  <!-- ============================================================ -->
+  <!-- PERSONAL SIGNATURE INTRO SCRIPT (Pip Writes "Safwana")       -->
+  <!-- ============================================================ -->
+  <script>
+    (function () {
+      var introOverlay = document.getElementById('signature-intro');
+      var path = document.getElementById('signature-path');
+      var pipGroup = document.getElementById('intro-pip-group');
+      var star = document.getElementById('signature-star');
+      var skipBtn = document.getElementById('intro-skip-btn');
+      var eyesWriting = document.getElementById('pip-eyes-writing');
+      var eyesHappy = document.getElementById('pip-eyes-happy');
+      var rightFlipper = document.getElementById('pip-right-flipper');
+
+      if (!introOverlay || !path || !pipGroup) return;
+
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var introSeen = sessionStorage.getItem('safwana_intro_played');
+
+      function dismissIntro(immediate) {
+        if (immediate) {
+          introOverlay.style.display = 'none';
+        } else {
+          introOverlay.classList.add('intro-fade-out');
+          setTimeout(function () {
+            if (introOverlay.parentNode) introOverlay.parentNode.removeChild(introOverlay);
+          }, 700);
+        }
+        document.body.style.overflow = '';
+        sessionStorage.setItem('safwana_intro_played', 'true');
+      }
+
+      if (prefersReducedMotion || introSeen) {
+        dismissIntro(true);
+        return;
+      }
+
+      // Lock scrolling while intro is active
+      document.body.style.overflow = 'hidden';
+
+      // Setup path stroke-dasharray and initial offset
+      var totalLength = path.getTotalLength();
+      path.style.strokeDasharray = totalLength;
+      path.style.strokeDashoffset = totalLength;
+
+      // Position Pip initially at stroke origin (x - 70, y - 45.5) with scale(0.72)
+      var startPt = path.getPointAtLength(0);
+      pipGroup.setAttribute('transform', 'translate(' + (startPt.x - 70) + ',' + (startPt.y - 45.5) + ') scale(0.72)');
+
+      // Skip button handler
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          dismissIntro(false);
+        });
+      }
+
+      // Allow clicking canvas or pressing Esc / Space / Enter to skip
+      introOverlay.addEventListener('click', function () {
+        dismissIntro(false);
+      });
+      document.addEventListener('keydown', function onIntroKey(e) {
+        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+          document.removeEventListener('keydown', onIntroKey);
+          dismissIntro(false);
+        }
+      });
+
+      // Show caption after brief delay
+      setTimeout(function () {
+        introOverlay.classList.add('intro-active');
+      }, 150);
+
+      var DURATION = 2300; // 2.3 seconds of writing
+      var startTime = null;
+
+      function easeInOutQuad(t) {
+        return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+      }
+
+      function render(timestamp) {
+        if (!startTime) startTime = timestamp;
+        var elapsed = timestamp - startTime;
+        var progress = Math.min(elapsed / DURATION, 1);
+        var eased = easeInOutQuad(progress);
+
+        var currentDist = eased * totalLength;
+        path.style.strokeDashoffset = totalLength - currentDist;
+
+        var pt = path.getPointAtLength(currentDist);
+        var waddleAngle = Math.sin(progress * Math.PI * 10) * 2.5;
+
+        // Position Pip so his body stays to the left of the stroke, with brush tip at (pt.x, pt.y)
+        pipGroup.setAttribute('transform', 
+          'translate(' + (pt.x - 70) + ',' + (pt.y - 45.5) + ') ' +
+          'scale(0.72) ' +
+          'rotate(' + waddleAngle + ' 100 65)'
+        );
+
+        if (progress < 1) {
+          requestAnimationFrame(render);
+        } else {
+          onComplete(pt);
+        }
+      }
+
+      function onComplete(endPt) {
+        // Lift brush slightly and step back proudly
+        pipGroup.setAttribute('transform', 
+          'translate(' + (endPt.x - 76) + ',' + (endPt.y - 52) + ') scale(0.72)'
+        );
+        
+        // Show cheerful happy eyes (^ ^)
+        if (eyesWriting) eyesWriting.style.display = 'none';
+        if (eyesHappy) eyesHappy.style.display = 'block';
+
+        // Tiny cheerful wave from left flipper
+        var leftFlipper = document.getElementById('pip-left-flipper');
+        if (leftFlipper) {
+          leftFlipper.style.transition = 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)';
+          leftFlipper.style.transformOrigin = '31px 73px';
+          leftFlipper.style.transform = 'rotate(-22deg)';
+        }
+
+        // Star flourish blooms with golden sparkle
+        if (star) {
+          star.classList.add('active');
+        }
+
+        // Proud pause (~650ms), then smooth fade out into portfolio
+        setTimeout(function () {
+          dismissIntro(false);
+        }, 650);
+      }
+
+      // Start writing after initial 200ms breath
+      setTimeout(function () {
+        requestAnimationFrame(render);
+      }, 200);
     })();
   </script>
 </body>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140" aria-label="Pip the penguin celebrating excitedly" role="img">
+  <ellipse cx="70" cy="130" rx="34" ry="5" fill="#1e242b" opacity="0.08"/>
+  <!-- Feet hopping slightly -->
+  <path d="M 51 121 C 45 121, 43 128, 51 130 C 57 131, 61 126, 58 121 Z" fill="#CFC987"/>
+  <path d="M 89 121 C 95 121, 97 128, 89 130 C 83 131, 79 126, 82 121 Z" fill="#CFC987"/>
+  <!-- Body -->
+  <path d="M 70 41 C 51 41, 40 59, 40 86 C 40 110, 52 123, 70 123 C 88 123, 100 110, 100 86 C 100 59, 89 41, 70 41 Z" fill="#232d3b"/>
+  <!-- Left Raised Cheering Flipper -->
+  <path d="M 42 78 C 30 70, 21 58, 22 52 C 24 45, 36 58, 44 68 Z" fill="#232d3b"/>
+  <!-- Right Raised Cheering Flipper -->
+  <path d="M 98 78 C 110 70, 119 58, 118 52 C 116 45, 104 58, 96 68 Z" fill="#232d3b"/>
+  <!-- Tummy -->
+  <path d="M 70 61 C 56 61, 49 74, 49 93 C 49 110, 57 118, 70 118 C 83 118, 91 110, 91 93 C 91 74, 84 61, 70 61 Z" fill="#ffffff"/>
+  <path d="M 70 64 C 60 64, 53 75, 53 92 C 53 106, 59 114, 70 114 C 81 114, 87 106, 87 92 C 87 75, 80 64, 70 64 Z" fill="#f4f7fb"/>
+  <!-- Big Rosy Happy Cheeks -->
+  <ellipse cx="55" cy="79" rx="6" ry="4" fill="#E9C6CE" opacity="0.95"/>
+  <ellipse cx="85" cy="79" rx="6" ry="4" fill="#E9C6CE" opacity="0.95"/>
+  <!-- Open Happy Beak -->
+  <path d="M 63 74 C 63 74, 70 84, 77 74 C 75 71, 65 71, 63 74 Z" fill="#CFC987"/>
+  <ellipse cx="70" cy="76.5" rx="3" ry="2" fill="#cf8a8a"/>
+  <!-- Joyful Curved Eyes (^ ^) -->
+  <path d="M 54 70 C 56 65, 62 65, 64 70" stroke="#1e242b" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <path d="M 76 70 C 78 65, 84 65, 86 70" stroke="#1e242b" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <!-- Beanie with tiny gold star on crown -->
+  <path d="M 50 49 C 53 33, 87 33, 90 49 Z" fill="#C38FAD"/>
+  <rect x="47" y="46" width="46" height="7" rx="3.5" fill="#9BB27B"/>
+  <circle cx="70" cy="31" r="5.5" fill="#E9C6CE"/>
+  <!-- Scarf fluttering -->
+  <path d="M 47 86 C 55 90, 85 90, 93 86 C 95 91, 93 95, 89 96 C 77 99, 63 99, 51 96 C 47 95, 45 91, 47 86 Z" fill="#C38FAD"/>
+  <path d="M 53 93 L 57 109 C 57 111, 65 111, 65 109 L 63 95 Z" fill="#C38FAD"/>
+  <line x1="54" y1="101" x2="63" y2="101" stroke="#C7D7E7" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="55" y1="106" x2="63" y2="106" stroke="#E9C6CE" stroke-width="2" stroke-linecap="round"/>
+  <!-- Floating Golden Stars / Sparkles of Joy -->
+  <path d="M 20 38 L 22 43 L 27 45 L 22 47 L 20 52 L 18 47 L 13 45 L 18 43 Z" fill="#c99a4c"/>
+  <path d="M 120 32 L 122 37 L 127 39 L 122 41 L 120 46 L 118 41 L 113 39 L 118 37 Z" fill="#c99a4c"/>
+  <circle cx="32" cy="30" r="2" fill="#cf8a8a"/>
+  <circle cx="108" cy="24" r="2" fill="#7d8c6e"/>
+</svg>

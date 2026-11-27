@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130" width="130" height="130" aria-label="Pip the penguin with an art brush" role="img">
+  <ellipse cx="65" cy="122" rx="32" ry="5" fill="#1e242b" opacity="0.08"/>
+  <!-- Feet -->
+  <path d="M 47 114 C 41 114, 39 121, 47 123 C 53 124, 57 119, 54 114 Z" fill="#CFC987"/>
+  <path d="M 83 114 C 89 114, 91 121, 83 123 C 77 124, 73 119, 76 114 Z" fill="#CFC987"/>
+  <!-- Body -->
+  <path d="M 65 34 C 46 34, 35 52, 35 79 C 35 103, 47 116, 65 116 C 83 116, 95 103, 95 79 C 95 52, 84 34, 65 34 Z" fill="#232d3b"/>
+  <!-- Left Flipper holding paintbrush -->
+  <path d="M 36 71 C 26 77, 22 88, 28 95 C 33 97, 38 90, 38 79 Z" fill="#232d3b"/>
+  <!-- Paintbrush stick & bristle -->
+  <path d="M 20 85 L 28 65 L 31 66 L 23 86 Z" fill="#c99a4c"/>
+  <path d="M 28 65 C 29 60, 33 60, 34 66 Z" fill="#333333"/>
+  <circle cx="31" cy="61" r="3.5" fill="#cf8a8a"/>
+  <!-- Right Waving Flipper -->
+  <path d="M 94 73 C 104 66, 112 59, 114 65 C 116 72, 105 83, 94 86 Z" fill="#232d3b"/>
+  <!-- Tummy -->
+  <path d="M 65 54 C 51 54, 44 67, 44 86 C 44 103, 52 111, 65 111 C 78 111, 86 103, 86 86 C 86 67, 79 54, 65 54 Z" fill="#ffffff"/>
+  <path d="M 65 57 C 55 57, 48 68, 48 85 C 48 99, 54 107, 65 107 C 76 107, 82 99, 82 85 C 82 68, 75 57, 65 57 Z" fill="#f4f7fb"/>
+  <!-- Cheeks -->
+  <ellipse cx="51" cy="73" rx="5" ry="3.5" fill="#E9C6CE" opacity="0.95"/>
+  <ellipse cx="79" cy="73" rx="5" ry="3.5" fill="#E9C6CE" opacity="0.95"/>
+  <!-- Beak -->
+  <path d="M 59 68 C 59 68, 65 76, 71 68 C 69 66, 61 66, 59 68 Z" fill="#CFC987"/>
+  <!-- Eyes looking up/inspired -->
+  <ellipse cx="55" cy="65" rx="3.5" ry="4.5" fill="#1e242b"/>
+  <circle cx="54" cy="63" r="1.4" fill="#ffffff"/>
+  <ellipse cx="75" cy="65" rx="3.5" ry="4.5" fill="#1e242b"/>
+  <circle cx="74" cy="63" r="1.4" fill="#ffffff"/>
+  <!-- Beanie -->
+  <path d="M 45 42 C 48 26, 82 26, 85 42 Z" fill="#C38FAD"/>
+  <rect x="42" y="39" width="46" height="7" rx="3.5" fill="#9BB27B"/>
+  <circle cx="65" cy="24" r="5.5" fill="#E9C6CE"/>
+  <!-- Scarf -->
+  <path d="M 42 79 C 50 83, 80 83, 88 79 C 90 84, 88 88, 84 89 C 72 92, 58 92, 46 89 C 42 88, 40 84, 42 79 Z" fill="#C38FAD"/>
+  <path d="M 48 86 L 50 102 C 50 104, 58 104, 58 102 L 58 88 Z" fill="#C38FAD"/>
+  <line x1="48.5" y1="94" x2="57.5" y2="94" stroke="#C7D7E7" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="49" y1="99" x2="57" y2="99" stroke="#E9C6CE" stroke-width="2" stroke-linecap="round"/>
+  <!-- Tiny art paint splatter near brush -->
+  <circle cx="24" cy="56" r="2" fill="#cf8a8a" opacity="0.8"/>
+  <circle cx="20" cy="61" r="1.2" fill="#7d8c6e" opacity="0.7"/>
+</svg>

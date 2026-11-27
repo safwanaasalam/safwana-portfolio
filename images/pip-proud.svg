@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130" width="130" height="130" aria-label="Pip the penguin holding a diploma" role="img">
+  <ellipse cx="65" cy="122" rx="32" ry="5" fill="#1e242b" opacity="0.08"/>
+  <!-- Feet -->
+  <path d="M 47 114 C 41 114, 39 121, 47 123 C 53 124, 57 119, 54 114 Z" fill="#CFC987"/>
+  <path d="M 83 114 C 89 114, 91 121, 83 123 C 77 124, 73 119, 76 114 Z" fill="#CFC987"/>
+  <!-- Body -->
+  <path d="M 65 34 C 46 34, 35 52, 35 79 C 35 103, 47 116, 65 116 C 83 116, 95 103, 95 79 C 95 52, 84 34, 65 34 Z" fill="#232d3b"/>
+  <!-- Left Flipper cradling scroll -->
+  <path d="M 36 71 C 26 78, 25 90, 34 96 C 41 97, 43 89, 40 79 Z" fill="#232d3b"/>
+  <!-- Tiny rolled certificate / scroll in flipper -->
+  <rect x="18" y="78" width="24" height="10" rx="4" fill="#faf8f5" stroke="#c99a4c" stroke-width="1.5" transform="rotate(-15 30 83)"/>
+  <rect x="28" y="75" width="4" height="16" rx="1.5" fill="#cf8a8a" transform="rotate(-15 30 83)"/>
+  <!-- Right Waving Flipper -->
+  <path d="M 94 73 C 104 66, 112 59, 114 65 C 116 72, 105 83, 94 86 Z" fill="#232d3b"/>
+  <!-- Tummy -->
+  <path d="M 65 54 C 51 54, 44 67, 44 86 C 44 103, 52 111, 65 111 C 78 111, 86 103, 86 86 C 86 67, 79 54, 65 54 Z" fill="#ffffff"/>
+  <path d="M 65 57 C 55 57, 48 68, 48 85 C 48 99, 54 107, 65 107 C 76 107, 82 99, 82 85 C 82 68, 75 57, 65 57 Z" fill="#f4f7fb"/>
+  <!-- Cheeks -->
+  <ellipse cx="51" cy="73" rx="5" ry="3.5" fill="#E9C6CE" opacity="0.95"/>
+  <ellipse cx="79" cy="73" rx="5" ry="3.5" fill="#E9C6CE" opacity="0.95"/>
+  <!-- Beak -->
+  <path d="M 59 68 C 59 68, 65 76, 71 68 C 69 66, 61 66, 59 68 Z" fill="#CFC987"/>
+  <!-- Eyes with proud sparkle -->
+  <ellipse cx="55" cy="65" rx="3.5" ry="4.5" fill="#1e242b"/>
+  <circle cx="54" cy="63" r="1.4" fill="#ffffff"/>
+  <ellipse cx="75" cy="65" rx="3.5" ry="4.5" fill="#1e242b"/>
+  <circle cx="74" cy="63" r="1.4" fill="#ffffff"/>
+  <!-- Beanie -->
+  <path d="M 45 42 C 48 26, 82 26, 85 42 Z" fill="#C38FAD"/>
+  <rect x="42" y="39" width="46" height="7" rx="3.5" fill="#9BB27B"/>
+  <circle cx="65" cy="24" r="5.5" fill="#E9C6CE"/>
+  <!-- Scarf -->
+  <path d="M 42 79 C 50 83, 80 83, 88 79 C 90 84, 88 88, 84 89 C 72 92, 58 92, 46 89 C 42 88, 40 84, 42 79 Z" fill="#C38FAD"/>
+  <path d="M 48 86 L 50 102 C 50 104, 58 104, 58 102 L 58 88 Z" fill="#C38FAD"/>
+  <line x1="48.5" y1="94" x2="57.5" y2="94" stroke="#C7D7E7" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="49" y1="99" x2="57" y2="99" stroke="#E9C6CE" stroke-width="2" stroke-linecap="round"/>
+</svg>
