@@ -1,60 +1,56 @@
 /* ==========================================================================
    Safwana Abdul Salam — Personal Portfolio
    Aesthetic: Artistic Journal & Editorial Magazine meets Modern Developer
-   Typography: Newsreader (Editorial Serif) + Caveat (Handwriting) + Plus Jakarta Sans (UI)
+   Typography: Playfair Display (Editorial Serif) + Caveat (Handwriting) + Inter + JetBrains Mono
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    Design Tokens & Variables
    -------------------------------------------------------------------------- */
 :root {
-  /* Warm Paper Canvas & Surfaces */
-  --bg-canvas: #faf8f5;          /* Warm ivory / natural cotton paper */
-  --bg-surface: #ffffff;         /* Crisp white paper card */
-  --bg-warm-tint: #f5f0e6;       /* Soft linen / parchment */
-  --bg-tag: #f2ede4;             /* Craft specimen tag surface */
-  --bg-tape: rgba(228, 203, 142, 0.7); /* Subtle washi tape tint */
+  --bg: #FAF6F0;
+  --surface: #FFFDFB;
+  --ink: #211C17;
+  --muted: #5A524A;
+  --accent: #C4622D;
+  --border: rgba(33, 28, 23, 0.12);
+  --tape-peach: #F0DDD0;
+  --tape-sage: #D9E3D3;
 
-  /* Text & Ink Colors (High Contrast, WCAG AAA compliant) */
-  --text-primary: #231f20;       /* Dark espresso / charcoal black */
-  --text-secondary: #5a544f;     /* Warm graphite / stone grey */
-  --text-muted: #8c837a;         /* Soft annotation pencil grey */
-  --text-ink: #2b2421;           /* Deep fountain pen ink */
-
-  /* Restrained Botanical & Artistic Accents */
-  --accent-rose: #cf8a8a;        /* Muted dusty rose */
-  --accent-rose-soft: #fbf0f0;   /* Delicate rose tint */
-  --accent-sage: #7d8c6e;        /* Soft botanical sage green */
-  --accent-sage-soft: #f0f4ee;   /* Delicate sage tint */
-  --accent-gold: #c99a4c;        /* Warm butter gold / muted mustard */
-  --accent-gold-soft: #fcf6eb;   /* Delicate gold tint */
-  --accent-blue: #6d93b3;        /* Soft slate / dusty blue */
-  --accent-blue-soft: #eef4f9;   /* Delicate blue tint */
-
-  /* Structural Borders & Paper Lines */
-  --border-subtle: #eae3d7;      /* Thin pencil paper line */
-  --border-medium: #d8cfbf;      /* Defined card border */
-  --border-strong: #231f20;      /* Editorial high-contrast line */
-
-  /* Typography Stacks */
-  --font-serif: 'Newsreader', Georgia, Cambria, serif;
+  /* Existing component tokens now resolve to the scrapbook palette. */
+  --bg-canvas: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-warm-tint: var(--tape-peach);
+  --bg-tag: var(--tape-peach);
+  --bg-tape: var(--tape-peach);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted);
+  --text-ink: var(--ink);
+  --accent-rose: var(--accent);
+  --accent-rose-soft: var(--tape-peach);
+  --accent-sage: var(--muted);
+  --accent-sage-soft: var(--tape-sage);
+  --accent-gold: var(--accent);
+  --accent-gold-soft: var(--tape-peach);
+  --accent-blue: var(--muted);
+  --accent-blue-soft: var(--tape-sage);
+  --border-subtle: var(--border);
+  --border-medium: var(--border);
+  --border-strong: var(--ink);
+  --font-serif: 'Playfair Display', Georgia, Cambria, serif;
   --font-hand: 'Caveat', cursive, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-
-  /* Shadows (Soft, natural paper depth) */
-  --shadow-subtle: 0 4px 20px -2px rgba(35, 31, 32, 0.04);
-  --shadow-card: 0 12px 32px -6px rgba(35, 31, 32, 0.06), 0 2px 6px rgba(35, 31, 32, 0.02);
-  --shadow-photo: 0 18px 40px -8px rgba(43, 36, 33, 0.12), 0 4px 12px rgba(43, 36, 33, 0.04);
-  --shadow-lift: 0 16px 36px -4px rgba(35, 31, 32, 0.12);
-
-  /* Radius Tokens */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  --shadow-subtle: 0 4px 20px -2px rgba(33, 28, 23, 0.04);
+  --shadow-card: 0 12px 32px -6px rgba(33, 28, 23, 0.06), 0 2px 6px rgba(33, 28, 23, 0.02);
+  --shadow-photo: 0 18px 40px -8px rgba(33, 28, 23, 0.12), 0 4px 12px rgba(33, 28, 23, 0.04);
+  --shadow-lift: 0 16px 36px -4px rgba(33, 28, 23, 0.12);
   --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 22px;
   --radius-pill: 999px;
-
-  /* Transitions */
   --transition-fast: 0.18s ease;
   --transition-smooth: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -85,18 +81,6 @@ body {
   overflow-x: hidden;
   position: relative;
   min-height: 100vh;
-}
-
-/* Decorative subtle paper background texture */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image: radial-gradient(var(--text-primary) 1px, transparent 1px);
-  background-size: 24px 24px;
-  z-index: 0;
 }
 
 img, svg {
@@ -142,7 +126,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(250, 248, 245, 0.92);
+  background-color: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-subtle);
@@ -346,7 +330,7 @@ button {
   right: -4px;
   bottom: 8%;
   height: 44%;
-  background-color: rgba(207, 138, 138, 0.28);
+  background-color: color-mix(in srgb, var(--accent) 28%, transparent);
   transform: skewX(-8deg);
   border-radius: var(--radius-xs);
   z-index: -1;
@@ -415,7 +399,7 @@ button {
   height: 8px;
   border-radius: 50%;
   background-color: var(--accent-sage);
-  box-shadow: 0 0 0 3px rgba(125, 140, 110, 0.28);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tape-sage) 28%, transparent);
   flex-shrink: 0;
   animation: pulse-slow 2.4s ease-in-out infinite;
 }
@@ -458,7 +442,7 @@ button {
   transform: translateY(-2px);
   background-color: var(--bg-warm-tint);
   border-color: var(--accent-sage);
-  box-shadow: 0 6px 16px -2px rgba(35, 31, 32, 0.08);
+  box-shadow: 0 6px 16px -2px rgba(33, 28, 23, 0.08);
 }
 
 .proof-arrow {
@@ -497,14 +481,14 @@ button {
 
 .btn-primary {
   background-color: var(--text-primary);
-  color: #ffffff;
-  box-shadow: 0 6px 18px -2px rgba(35, 31, 32, 0.25);
+  color: var(--surface);
+  box-shadow: 0 6px 18px -2px rgba(33, 28, 23, 0.25);
 }
 
 .btn-primary:hover {
-  background-color: #383230;
+  background-color: var(--ink);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px -3px rgba(35, 31, 32, 0.32);
+  box-shadow: 0 10px 24px -3px rgba(33, 28, 23, 0.32);
 }
 
 .btn-primary .arrow-down {
@@ -552,7 +536,7 @@ button {
 
 .portrait-composition:hover {
   transform: rotate(0deg) translateY(-4px);
-  box-shadow: 0 22px 48px -10px rgba(43, 36, 33, 0.16);
+  box-shadow: 0 22px 48px -10px rgba(33, 28, 23, 0.16);
 }
 
 /* Washi Tape Accent at Top */
@@ -566,7 +550,7 @@ button {
   background-color: var(--bg-tape);
   border-left: 2px dashed rgba(255, 255, 255, 0.6);
   border-right: 2px dashed rgba(255, 255, 255, 0.6);
-  box-shadow: 0 2px 6px rgba(35, 31, 32, 0.08);
+  box-shadow: 0 2px 6px rgba(33, 28, 23, 0.08);
   z-index: 10;
   opacity: 0.9;
 }
@@ -609,7 +593,7 @@ button {
   color: var(--accent-sage);
   pointer-events: none;
   z-index: 12;
-  filter: drop-shadow(0 2px 4px rgba(35, 31, 32, 0.06));
+  filter: drop-shadow(0 2px 4px rgba(33, 28, 23, 0.06));
 }
 
 /* --------------------------------------------------------------------------
@@ -740,9 +724,9 @@ button {
 
 .specimen-card:hover {
   transform: translateY(-3px) rotate(-1deg);
-  box-shadow: 0 10px 24px -4px rgba(35, 31, 32, 0.08);
+  box-shadow: 0 10px 24px -4px rgba(33, 28, 23, 0.08);
   border-color: var(--text-primary);
-  background-color: #ffffff;
+  background-color: var(--surface);
 }
 
 .specimen-card:focus-visible {
@@ -980,9 +964,9 @@ button {
 }
 
 @keyframes pulse-gold-node {
-  0% { box-shadow: 0 0 0 0 rgba(201, 154, 76, 0.45); }
-  70% { box-shadow: 0 0 0 9px rgba(201, 154, 76, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(201, 154, 76, 0); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  70% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
 }
 
 /* --------------------------------------------------------------------------
@@ -1003,11 +987,11 @@ button {
   left: 50%;
   width: 2px;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, 
-    rgba(201, 154, 76, 0.25) 0%, 
-    rgba(35, 45, 59, 0.16) 15%, 
-    rgba(35, 45, 59, 0.16) 85%, 
-    rgba(207, 138, 138, 0.25) 100%
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--accent) 25%, transparent) 0%,
+    rgba(33, 28, 23, 0.16) 15%,
+    rgba(33, 28, 23, 0.16) 85%,
+    color-mix(in srgb, var(--accent) 25%, transparent) 100%
   );
   border-radius: 2px;
   z-index: 1;
@@ -1052,7 +1036,7 @@ button {
   border-radius: 50%;
   background-color: var(--bg-surface);
   border: 3px solid var(--accent-gold);
-  box-shadow: 0 0 0 4px rgba(201, 154, 76, 0.16), var(--shadow-subtle);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent), var(--shadow-subtle);
   z-index: 6;
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, background-color 0.25s ease;
 }
@@ -1079,12 +1063,12 @@ button {
 
 .milestone-node-rose {
   border-color: var(--accent-rose);
-  box-shadow: 0 0 0 4px rgba(207, 138, 138, 0.2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .milestone-node-blue {
   border-color: var(--accent-blue);
-  box-shadow: 0 0 0 4px rgba(92, 118, 141, 0.2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tape-sage) 20%, transparent);
 }
 
 .milestone-node-gold {
@@ -1099,7 +1083,7 @@ button {
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-xl);
   padding: 1.25rem 1.35rem 1.4rem;
-  box-shadow: 0 10px 30px -4px rgba(35, 31, 32, 0.08), 0 3px 10px -2px rgba(35, 31, 32, 0.04);
+  box-shadow: 0 10px 30px -4px rgba(33, 28, 23, 0.08), 0 3px 10px -2px rgba(33, 28, 23, 0.04);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.25s ease;
 }
 
@@ -1117,7 +1101,7 @@ button {
 
 .milestone-card:hover {
   transform: translateY(-6px) rotate(0deg) !important;
-  box-shadow: 0 22px 48px -8px rgba(35, 31, 32, 0.15);
+  box-shadow: 0 22px 48px -8px rgba(33, 28, 23, 0.15);
   border-color: var(--border-focus);
 }
 
@@ -1125,7 +1109,7 @@ button {
   position: relative;
   width: 100%;
   height: 200px;
-  background: #f0ece5;
+  background: var(--tape-peach);
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-subtle);
@@ -1173,9 +1157,9 @@ button {
 }
 
 .milestone-date-pill.pill-gold {
-  color: #7a5712;
-  background-color: rgba(201, 154, 76, 0.12);
-  border-color: rgba(201, 154, 76, 0.4);
+  color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .milestone-title {
@@ -1229,7 +1213,7 @@ button {
 }
 
 .milestone-inspect-btn:hover {
-  color: #ab6767;
+  color: var(--accent);
   background-color: var(--bg-warm-tint);
 }
 
@@ -1240,10 +1224,10 @@ button {
   left: 24px;
   width: 56px;
   height: 16px;
-  background: rgba(220, 205, 185, 0.75);
+  background: color-mix(in srgb, var(--tape-peach) 75%, transparent);
   backdrop-filter: blur(2px);
   transform: rotate(-3deg);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 3px rgba(33, 28, 23, 0.06);
   border-left: 2px dashed rgba(255, 255, 255, 0.5);
   border-right: 2px dashed rgba(255, 255, 255, 0.5);
   z-index: 4;
@@ -1251,7 +1235,7 @@ button {
 }
 
 .washi-tape-strip.washi-gold {
-  background: rgba(230, 212, 175, 0.8);
+  background: color-mix(in srgb, var(--tape-peach) 80%, transparent);
   transform: rotate(2.5deg);
 }
 
@@ -1259,10 +1243,10 @@ button {
   position: absolute;
   bottom: 8px;
   right: 8px;
-  background: rgba(35, 31, 32, 0.84);
+  background: rgba(33, 28, 23, 0.84);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  color: #faf8f5;
+  color: var(--bg);
   font-size: 0.72rem;
   font-weight: 600;
   padding: 0.28rem 0.6rem;
@@ -1286,9 +1270,9 @@ button {
    Milestone 3: Batch Topper Featured Milestone (Organic Keepsake, No Box)
    -------------------------------------------------------------------------- */
 .milestone-card-topper {
-  background: linear-gradient(150deg, #ffffff 0%, #faf8f3 100%);
-  border: 1px solid rgba(201, 154, 76, 0.45);
-  box-shadow: 0 16px 42px -6px rgba(201, 154, 76, 0.16), 0 6px 18px -4px rgba(35, 31, 32, 0.06);
+  background: linear-gradient(150deg, var(--surface) 0%, var(--bg) 100%);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 16px 42px -6px color-mix(in srgb, var(--accent) 16%, transparent), 0 6px 18px -4px rgba(33, 28, 23, 0.06);
 }
 
 .milestone-topper-header {
@@ -1304,7 +1288,7 @@ button {
 .topper-desc {
   font-size: 0.94rem;
   line-height: 1.58;
-  color: #4b3d30;
+  color: var(--muted);
   margin-bottom: 0.45rem;
 }
 
@@ -1326,10 +1310,10 @@ button {
 
 .topper-polaroid-frame {
   position: relative;
-  background: #ffffff;
+  background: var(--surface);
   padding: 8px 8px 12px;
   border-radius: var(--radius-md);
-  box-shadow: 0 12px 30px -6px rgba(35, 31, 32, 0.14);
+  box-shadow: 0 12px 30px -6px rgba(33, 28, 23, 0.14);
   border: 1px solid var(--border-medium);
   cursor: pointer;
   transform: rotate(-1.5deg);
@@ -1338,7 +1322,7 @@ button {
 
 .topper-polaroid-frame:hover {
   transform: rotate(0deg) translateY(-4px);
-  box-shadow: 0 20px 42px -6px rgba(35, 31, 32, 0.2);
+  box-shadow: 0 20px 42px -6px rgba(33, 28, 23, 0.2);
 }
 
 .topper-polaroid-img {
@@ -1370,10 +1354,10 @@ button {
 .topper-cert-preview-card {
   position: relative;
   background: var(--bg-canvas);
-  border: 1px solid rgba(201, 154, 76, 0.4);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   border-radius: var(--radius-md);
   padding: 8px;
-  box-shadow: 0 8px 20px -4px rgba(35, 31, 32, 0.1);
+  box-shadow: 0 8px 20px -4px rgba(33, 28, 23, 0.1);
   cursor: pointer;
   transform: rotate(2deg);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
@@ -1381,7 +1365,7 @@ button {
 
 .topper-cert-preview-card:hover {
   transform: rotate(0deg) translateY(-4px);
-  box-shadow: 0 16px 32px -4px rgba(35, 31, 32, 0.16);
+  box-shadow: 0 16px 32px -4px rgba(33, 28, 23, 0.16);
 }
 
 .topper-cert-preview-img {
@@ -1397,7 +1381,7 @@ button {
   top: 10px;
   right: 10px;
   z-index: 2;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 6px rgba(33, 28, 23, 0.1);
   font-size: 0.7rem;
 }
 
@@ -1432,7 +1416,7 @@ button {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(201, 154, 76, 0.14);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
   color: var(--accent-gold);
   font-size: 1rem;
   margin-bottom: 0.5rem;
@@ -1460,7 +1444,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background-color: rgba(25, 23, 24, 0.85);
+  background-color: rgba(33, 28, 23, 0.85);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: none;
@@ -1492,7 +1476,7 @@ button {
   right: 0;
   background: none;
   border: none;
-  color: #ffffff;
+  color: var(--surface);
   font-size: 2.2rem;
   line-height: 1;
   cursor: pointer;
@@ -1511,7 +1495,7 @@ button {
 }
 
 .cert-modal-close:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--surface);
   outline-offset: 2px;
 }
 
@@ -1521,10 +1505,10 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #111011;
+  background: var(--ink);
   border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 24px 48px rgba(33, 28, 23, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -1539,7 +1523,7 @@ button {
 }
 
 .cert-modal-caption {
-  color: #faf8f5;
+  color: var(--bg);
   font-family: var(--font-serif);
   font-size: 1.15rem;
   font-style: italic;
@@ -1547,7 +1531,7 @@ button {
   text-align: center;
   max-width: 760px;
   line-height: 1.4;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 3px rgba(33, 28, 23, 0.4);
 }
 
 /* Batch Topper Dual Switcher Modal Styles */
@@ -1563,7 +1547,7 @@ button {
 .topper-modal-tab {
   background: none;
   border: none;
-  color: #e5e5e5;
+  color: var(--muted);
   padding: 0.45rem 1.15rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-sans);
@@ -1577,13 +1561,13 @@ button {
 }
 
 .topper-modal-tab.active {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--text-primary);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(33, 28, 23, 0.3);
 }
 
 .topper-modal-tab:hover:not(.active) {
-  color: #ffffff;
+  color: var(--surface);
   background: rgba(255, 255, 255, 0.2);
 }
 
@@ -1591,8 +1575,8 @@ button {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(35, 31, 32, 0.75);
-  color: #ffffff;
+  background: rgba(33, 28, 23, 0.75);
+  color: var(--surface);
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 50%;
   width: 44px;
@@ -1671,13 +1655,13 @@ button {
 .badge-email {
   background-color: var(--accent-sage-soft);
   color: var(--accent-sage);
-  border: 1px solid rgba(125, 140, 110, 0.3);
+  border: 1px solid color-mix(in srgb, var(--tape-sage) 30%, transparent);
 }
 
 .badge-linkedin {
   background-color: var(--accent-blue-soft);
   color: var(--accent-blue);
-  border: 1px solid rgba(109, 147, 179, 0.3);
+  border: 1px solid color-mix(in srgb, var(--tape-sage) 30%, transparent);
 }
 
 .stationery-card-title {
@@ -1789,7 +1773,7 @@ button {
 }
 
 .signature-path {
-  filter: drop-shadow(0 1px 2px rgba(35, 31, 32, 0.08));
+  filter: drop-shadow(0 1px 2px rgba(33, 28, 23, 0.08));
 }
 
 .signature-star {
@@ -1832,7 +1816,7 @@ button {
 .intro-skip-btn:hover {
   color: var(--text-primary);
   border-color: var(--text-primary);
-  background-color: #ffffff;
+  background-color: var(--surface);
   transform: translateY(-1px);
 }
 
@@ -1883,14 +1867,14 @@ button {
   position: relative;
   max-width: 240px;
   margin-bottom: 28px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border-medium);
   border-radius: 16px 16px 4px 16px;
   padding: 11px 32px 11px 16px;
   font-size: 0.92rem;
   line-height: 1.48;
   color: var(--text-ink);
-  box-shadow: 0 14px 32px -16px rgba(35, 31, 32, 0.28);
+  box-shadow: 0 14px 32px -16px rgba(33, 28, 23, 0.28);
   opacity: 0;
   transform: translateY(8px) scale(0.96);
   transform-origin: bottom right;
@@ -1938,7 +1922,7 @@ button {
   cursor: pointer;
   position: relative;
   transform-origin: 50% 90%;
-  filter: drop-shadow(0 6px 12px rgba(35, 31, 32, 0.16));
+  filter: drop-shadow(0 6px 12px rgba(33, 28, 23, 0.16));
   transition: transform 0.3s ease, filter 0.3s ease;
 }
 
@@ -2016,7 +2000,7 @@ button {
   .guide.guide--in-certs .guide-penguin {
     width: 80px;
     height: 80px;
-    filter: drop-shadow(0 10px 22px rgba(35, 45, 59, 0.18));
+    filter: drop-shadow(0 10px 22px rgba(33, 28, 23, 0.18));
   }
 }
 
@@ -2244,5 +2228,106 @@ button {
     flex-wrap: wrap;
     justify-content: center;
     width: 100%;
+  }
+}
+
+
+/* Certificates section: editorial milestones refresh */
+.certificates-section{background:var(--bg-canvas);padding:5rem 0 5.5rem}
+#certificates .cert-section-header{text-align:left;max-width:none;margin:0 0 2.5rem}
+#certificates .section-eyebrow{font:700 .76rem var(--font-mono);letter-spacing:.12em;color:var(--text-muted)}
+#certificates .section-title em,.milestone-feature-title em{color:var(--accent-rose);font-weight:500}
+#certificates .section-subtitle{color:var(--text-secondary)}
+#certificates .cert-timeline-container{max-width:none;padding:0;margin:0}
+.milestone-featured{background:var(--bg-surface);border:1px solid var(--border-medium);border-radius:var(--radius-lg);padding:2.25rem;box-shadow:var(--shadow-card);margin-bottom:2.4rem}
+.milestone-featured .project-issue-bar{margin:0 0 1.75rem;padding-bottom:1rem}
+.milestone-featured .project-issue-label{font:600 .72rem var(--font-mono);color:var(--text-muted);letter-spacing:.09em}
+.milestone-featured .project-tag-pill{color:var(--accent-rose);background:var(--bg-surface);border-color:var(--accent-rose);border-radius:var(--radius-pill)}
+.milestone-featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.milestone-feature-title{font-size:clamp(2rem,4vw,3rem);line-height:1.12;margin-bottom:1rem}
+.milestone-feature-copy{color:var(--text-secondary);max-width:38ch;margin-bottom:1rem}
+.milestone-mono{font:600 .7rem var(--font-mono);letter-spacing:.1em;color:var(--text-muted);margin:1rem 0 1.4rem}
+.milestone-feature-photos{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px}
+.milestone-polaroid,.milestone-cert-paper{position:relative;background:var(--bg-surface);border:1px solid var(--border-subtle);box-shadow:var(--shadow-photo);padding:10px 10px 14px;cursor:pointer}
+.milestone-polaroid{width:min(75%,340px);transform:rotate(-2deg);animation:milestone-float 6s ease-in-out infinite}
+.milestone-polaroid img{width:100%;height:230px;object-fit:cover}
+.milestone-hand,.milestone-paper .milestone-hand{display:block;font:1.25rem var(--font-hand);color:var(--accent-sage);text-align:center;padding-top:5px}
+.milestone-cert-paper{position:absolute;width:40%;right:0;bottom:10px;transform:rotate(2deg)}
+.milestone-cert-paper img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.milestone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.7rem}
+.milestone-paper{position:relative;text-align:left;display:flex;flex-direction:column;gap:.6rem;padding:1.15rem;background:var(--bg-surface);border:1px solid var(--border-subtle);box-shadow:var(--shadow-subtle);border-radius:var(--radius-sm);cursor:pointer;color:inherit;transition:transform .3s ease;}
+.milestone-paper:nth-child(1){transform:rotate(-1.2deg)}.milestone-paper:nth-child(2){transform:rotate(.8deg)}.milestone-paper:nth-child(3){transform:rotate(-.6deg)}
+.milestone-paper:hover{transform:translateY(-6px) rotate(0deg);box-shadow:var(--shadow-lift)}
+.milestone-thumb{display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--border-subtle)}
+.milestone-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}.milestone-paper:hover .milestone-thumb img{transform:scale(1.05)}
+.milestone-paper .milestone-mono{margin:.2rem 0 0}.milestone-paper-title{font-size:1.3rem;line-height:1.15}.milestone-issuer{font-size:.85rem;color:var(--text-muted)}
+.milestone-paper .milestone-hand{position:absolute;right:1rem;bottom:.45rem;font-size:1.1rem}
+.washi-tape-strip{background:var(--bg-tape)}.washi-tape-strip.washi-sage{background:color-mix(in srgb, var(--tape-sage) 45%, transparent)}.washi-tape-strip.washi-rose{background:color-mix(in srgb, var(--accent) 40%, transparent)}
+.milestone-placeholder{grid-column:1/-1;border:1px dashed var(--border-medium);padding:1.6rem;text-align:center;color:var(--accent-sage);font-size:1.7rem}
+.cert-reveal{opacity:0;transform:translateY(24px) rotate(var(--card-rotation,0deg));transition:opacity .55s ease var(--reveal-delay,0ms),transform .55s ease var(--reveal-delay,0ms)}
+.cert-reveal.is-visible{opacity:1;transform:translateY(0) rotate(var(--card-rotation,0deg))}.milestone-paper:nth-child(1){--card-rotation:-1.2deg}.milestone-paper:nth-child(2){--card-rotation:.8deg}.milestone-paper:nth-child(3){--card-rotation:-.6deg}
+.cert-reveal .washi-tape-strip{opacity:0;transition:opacity .35s ease calc(var(--reveal-delay,0ms) + 180ms)}.cert-reveal.is-visible .washi-tape-strip{opacity:1}
+#certificates :focus-visible{outline:2px solid var(--accent-sage);outline-offset:4px}
+@keyframes milestone-float{50%{transform:translateY(-8px) rotate(-2deg)}}
+@media(max-width:900px){.milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.milestone-featured{padding:1.3rem}.milestone-featured-grid{grid-template-columns:1fr;gap:1.2rem}.milestone-feature-photos{min-height:260px}.milestone-polaroid img{height:190px}.milestone-grid{grid-template-columns:1fr;gap:1.25rem}.milestone-paper{transform:none!important}.milestone-placeholder{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){#certificates .cert-reveal{opacity:1;transform:none;transition:none}#certificates .washi-tape-strip{opacity:1;transition:none}.milestone-polaroid{animation:none}}
+
+/* Milestone lightbox presentation */
+#cert-modal,#topper-modal{background:rgba(33, 28, 23, .88)}
+#cert-modal .cert-modal-dialog,#topper-modal .cert-modal-dialog{transform:scale(.95);opacity:0;transition:transform .3s ease,opacity .3s ease}
+#cert-modal.active .cert-modal-dialog,#topper-modal.active .cert-modal-dialog{transform:scale(1);opacity:1}
+#cert-modal .cert-modal-img-wrap,#topper-modal .cert-modal-img-wrap{background:var(--bg-surface);border:1px solid var(--border-medium);box-shadow:var(--shadow-lift)}
+#cert-modal .cert-modal-caption,#topper-modal .cert-modal-caption{width:100%;max-width:100%;margin:0;padding:.9rem 1.2rem;background:var(--bg-canvas);color:var(--text-primary);text-shadow:none;font-size:1.1rem;border:1px solid var(--border-subtle);border-top:0;border-radius:0 0 var(--radius-md) var(--radius-md)}
+.cert-lightbox-arrow{position:absolute;z-index:5;top:50%;width:44px;height:44px;border:0;border-radius:var(--radius-pill);background:var(--bg-canvas);color:var(--text-primary);box-shadow:var(--shadow-card);cursor:pointer}
+.cert-lightbox-prev{left:-3.5rem}.cert-lightbox-next{right:-3.5rem}
+@media(max-width:760px){.cert-lightbox-prev{left:.5rem}.cert-lightbox-next{right:.5rem}}
+@media(prefers-reduced-motion:reduce){#cert-modal .cert-modal-dialog,#topper-modal .cert-modal-dialog{transition:none}}
+
+#certificates .section-title em{position:relative;display:inline-block}
+#certificates .section-title em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:2px;background:var(--accent-rose);transform:scaleX(0);transform-origin:left;transition:transform .7s ease .2s}
+#certificates.cert-revealed .section-title em::after{transform:scaleX(1)}
+.milestone-paper.cert-reveal:hover{transform:translateY(-6px) rotate(0deg)}
+.milestone-polaroid:hover{animation-play-state:paused;transform:translateY(-6px) rotate(0deg)}
+@media(prefers-reduced-motion:reduce){#certificates .section-title em::after{transform:scaleX(1);transition:none}}
+
+#cert-modal .cert-modal-caption,#topper-modal .cert-modal-caption{display:flex;flex-direction:column;gap:.15rem}
+#cert-modal .lightbox-title,#topper-modal .lightbox-title{font-family:var(--font-serif);font-style:normal}
+#cert-modal .lightbox-date,#topper-modal .lightbox-date{font:600 .67rem var(--font-mono);letter-spacing:.08em;color:var(--text-muted)}
+
+
+/* Shared scrapbook type and navigation treatments */
+.section-eyebrow,.hero-name-label,.scrapbook-badge,.project-issue-label,.note-label,.specimen-tag,.card-stamp-badge,.milestone-mono,.nav-number,.lightbox-date {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.section-eyebrow{font-size:.72rem;color:var(--muted)}
+.highlight-artistic{color:var(--accent)}
+.project-title-accent{color:var(--accent);font-style:italic}
+.highlight-artistic::before{background:var(--tape-peach)}
+.scribble-underline{color:var(--accent)}
+.btn-primary,.nav-resume-btn{background:var(--ink);color:var(--bg)}
+.nav-resume-btn{display:inline-flex;align-items:center;padding:.48rem 1rem;border-radius:var(--radius-pill);font-size:.78rem;font-weight:600;transition:transform var(--transition-fast),background-color var(--transition-fast)}
+.nav-resume-btn:hover{background:var(--muted);transform:translateY(-1px)}
+.nav-link{display:inline-flex;align-items:center;gap:.4rem}
+.nav-number{font-size:.58rem;color:var(--accent);font-weight:500}
+@media(max-width:760px){.nav-resume-btn{padding:.38rem .7rem;font-size:.72rem}.nav-menu{gap:1rem}}
+
+/* Draw the terracotta hero underline after the headline appears. */
+.scribble-underline path {
+  stroke-dasharray: 110;
+  stroke-dashoffset: 110;
+  animation: draw-terracotta-underline 0.85s ease 0.8s forwards;
+}
+
+@keyframes draw-terracotta-underline {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scribble-underline path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
