@@ -2331,3 +2331,16 @@ button {
     stroke-dashoffset: 0;
   }
 }
+
+
+/* Pip sits in the milestones heading while certificates are in view. */
+#certificates .cert-section-header{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:center;gap:1.25rem}
+#certificates .cert-section-copy{min-width:0}
+#certificates .guide.guide--in-certs{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;width:100%;min-height:82px;margin:0;justify-content:flex-end;align-items:flex-end;pointer-events:auto;z-index:2}
+#certificates .guide.guide--in-certs .guide-penguin{width:60px;height:60px;flex:0 0 60px;filter:drop-shadow(0 5px 9px rgba(33,28,23,.12))}
+#certificates .guide.guide--in-certs .guide-bubble{display:block!important;width:calc(100% - 68px);max-width:236px;margin:0 0 8px;padding:10px 30px 10px 13px;font-size:.82rem;line-height:1.4;align-self:flex-end}
+#certificates .guide.guide--in-certs .guide-close{pointer-events:auto}
+@media(max-width:760px){
+  #certificates .cert-section-header{grid-template-columns:minmax(0,1fr);gap:.7rem}
+  #certificates .guide.guide--in-certs{grid-column:1;justify-self:end;width:min(100%,320px);min-height:74px}
+}

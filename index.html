@@ -249,7 +249,7 @@
 
               <!-- Photo Frame -->
               <div class="portrait-frame">
-                <img 
+                <img
                   src="images/safwana.png" 
                   alt="Portrait photo of Safwana Abdul Salam" 
                   class="portrait-img"
@@ -424,9 +424,25 @@
     <section id="certificates" class="certificates-section">
       <div class="container">
         <div class="cert-section-header">
-          <span class="section-eyebrow font-hand">// 03 · MILESTONES &amp; CREDENTIALS</span>
-          <h2 class="section-title font-serif">The journey <em>so</em> far.</h2>
-          <p class="section-subtitle">A college team collaboration built to solve a real everyday challenge.</p>
+          <div class="cert-section-copy">
+            <span class="section-eyebrow font-hand">// 03 · MILESTONES &amp; CREDENTIALS</span>
+            <h2 class="section-title font-serif">The journey <em>so</em> far.</h2>
+            <p class="section-subtitle">A college team collaboration built to solve a real everyday challenge.</p>
+          </div>
+            <aside class="guide" id="guide" aria-label="Pip your penguin companion">
+    <div class="guide-bubble" id="guide-bubble" aria-live="polite">
+      <span id="guide-text"></span>
+      <button class="guide-close" id="guide-close" type="button" aria-label="Hide message">&times;</button>
+    </div>
+    <button class="guide-penguin" id="guide-penguin" type="button" aria-label="Pip: tap for comment">
+      <img
+        id="guide-pip-img"
+        src="images/pip-creative.svg"
+        alt="Pip the penguin companion"
+        class="guide-pip-img"
+      >
+    </button>
+  </aside>
         </div>
         <div class="cert-timeline-container" id="cert-timeline-container">
           <article class="milestone-featured cert-reveal">
@@ -704,20 +720,7 @@
   <!-- ============================================================ -->
   <!-- PIP THE PENGUIN MASCOT (Single Persistent Companion Component)-->
   <!-- ============================================================ -->
-  <aside class="guide" id="guide" aria-label="Pip your penguin companion">
-    <div class="guide-bubble" id="guide-bubble" aria-live="polite">
-      <span id="guide-text"></span>
-      <button class="guide-close" id="guide-close" type="button" aria-label="Hide message">&times;</button>
-    </div>
-    <button class="guide-penguin" id="guide-penguin" type="button" aria-label="Pip: tap for comment">
-      <img 
-        id="guide-pip-img" 
-        src="images/pip-creative.svg" 
-        alt="Pip the penguin companion" 
-        class="guide-pip-img"
-      >
-    </button>
-  </aside>
+
 
   <script>
     // ============================================================
@@ -782,33 +785,46 @@
         }, 160);
       }
 
-      // Voice lines for Pip when outside certificates
+      // Friendly welcome and useful tour notes, with extra options each time Pip is tapped.
       var NAME = "Pip";
       var lines = {
         hero: [
-          "Welcome! I’m " + NAME + ", Saf’s sidekick. Scroll and I’ll accompany you.",
-          "She built this page. I supervised with snacks.",
-          "Tap me anytime for a little thought."
+          "Hi there! I’m " + NAME + ". Welcome to Saf’s little corner of the internet!",
+          "I’ll be your tiny guide. Scroll along and I’ll point out a few things.",
+          "Start with what Saf is learning, then peek at what she’s building.",
+          "Tap me whenever you’d like another note. I have plenty!"
         ],
         about: [
-          "She learns by building things, so that’s mostly what you’ll see here.",
-          "Rough idea first, working thing second."
+          "This is Saf’s story so far: curious, hands-on, and always learning.",
+          "She likes turning everyday problems into useful little web experiences.",
+          "The best way to learn a tool? Make something with it."
         ],
         skills: [
-          "Her toolbox! I’m not allowed to touch the terminal.",
-          "Not pictured: the hours of curious debugging."
+          "Welcome to Saf’s toolkit! These are the tools she’s been learning by building.",
+          "Hover a skill card for a closer look around the toolbox.",
+          "Some tools are familiar friends; others are new experiments.",
+          "Curiosity is the most important item in this kit. (I checked.)"
         ],
         projects: [
-          "The good stuff. Click around, she won’t mind.",
-          "Every one of these started as a creative spark."
+          "This is EasySeva, a team project to make Kerala service information easier to find.",
+          "The guide helps people check documents, eligibility, fees, and timelines before a visit.",
+          "Try the live demo to explore it, or open the repository to see the project details.",
+          "Saf helped lead the team and worked on the site and final presentation."
+        ],
+        certificates: [
+          "Welcome to Saf’s milestones! Each paper note opens a larger certificate.",
+          "The featured photo captures her Batch Topper moment. The paper beside it is the official certificate.",
+          "Below are a few more learning milestones—tap any card to take a closer look.",
+          "I’m staying beside the heading so the certificates have room to shine."
         ],
         contact: [
-          "Say hi! She replies faster than I do, and I’m a penguin.",
-          "Got an idea? She loves collaborating."
+          "You made it to the hello corner! Saf would love to hear from you.",
+          "Use the email card for a note, or LinkedIn to connect professionally.",
+          "Project idea, question, or friendly hello? All are welcome."
         ],
         bottom: [
-          "That’s the tour! Thanks for exploring Safwana's portfolio.",
-          "You made it all the way through. Have a wonderful day!"
+          "Thanks for taking the tour! I hope you found something interesting.",
+          "That’s the end of my notes. Have a lovely day, and come back soon!"
         ]
       };
 
@@ -818,11 +834,13 @@
         about: "about",
         skills: "skills",
         projects: "projects",
+        certificates: "certificates",
         contact: "contact",
         bottom: "bottom"
       };
 
       var currentSection = null;
+      var currentDialogueKey = 'hero';
       var counters = {};
       var hideTimer = null;
       var muted = false;
@@ -835,8 +853,8 @@
       }
 
       function say(key, force) {
-        if (isInsideCerts) return; // Silent while inside certificates
         var mapped = sectionMap[key] || key;
+        currentDialogueKey = mapped;
         if (!lines[mapped] || (muted && !force)) return;
         var idx = counters[mapped] || 0;
         guideText.textContent = lines[mapped][idx % lines[mapped].length];
@@ -876,18 +894,16 @@
         if (certsSection) {
           var certsObserver = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
+              if (entry.isIntersecting && !isInsideCerts) {
                 isInsideCerts = true;
-                guide.classList.remove('show'); // Dismiss speech bubble
                 guide.classList.add('guide--in-certs');
-                // Ensure initial certificates pose
-                setPipPose('creative');
                 guide.setAttribute('data-side', 'right');
-              } else {
+                setPipPose('proud');
+                say('certificates', false);
+              } else if (!entry.isIntersecting && isInsideCerts) {
                 isInsideCerts = false;
                 guide.classList.remove('guide--in-certs');
                 guide.removeAttribute('data-side');
-                // Restore default creative pose & floating behavior
                 setPipPose('creative');
               }
             });
@@ -936,7 +952,7 @@
       if (guideBtn) {
         guideBtn.addEventListener('click', function () {
           muted = false;
-          say(currentSection || 'hero', true);
+          say(currentDialogueKey || currentSection || 'hero', true);
         });
       }
 
