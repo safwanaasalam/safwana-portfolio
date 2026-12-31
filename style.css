@@ -680,28 +680,10 @@ button {
   will-change: transform;
 }
 
-/* Kinetic Opposing Loops */
-.skills-row-top {
-  animation: slide-row-left 8.5s ease-in-out infinite alternate;
-}
-
+/* Kinetic Opposing Loops (driven by GSAP + Observer) */
+.skills-row-top,
 .skills-row-bottom {
-  animation: slide-row-right 8.5s ease-in-out infinite alternate;
-}
-
-@keyframes slide-row-left {
-  0% { transform: translateX(36px); }
-  100% { transform: translateX(-36px); }
-}
-
-@keyframes slide-row-right {
-  0% { transform: translateX(-36px); }
-  100% { transform: translateX(36px); }
-}
-
-.skills-atelier-box:hover .skills-row,
-.skills-atelier-box:focus-within .skills-row {
-  animation-play-state: paused;
+  will-change: transform;
 }
 
 /* Individual Specimen Swatch Card */
@@ -2249,7 +2231,7 @@ button {
 .milestone-mono{font:600 .7rem var(--font-mono);letter-spacing:.1em;color:var(--text-muted);margin:1rem 0 1.4rem}
 .milestone-feature-photos{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px}
 .milestone-polaroid,.milestone-cert-paper{position:relative;background:var(--bg-surface);border:1px solid var(--border-subtle);box-shadow:var(--shadow-photo);padding:10px 10px 14px;cursor:pointer}
-.milestone-polaroid{width:min(75%,340px);transform:rotate(-2deg);animation:milestone-float 6s ease-in-out infinite}
+.milestone-polaroid{width:min(75%,340px);transform:rotate(-2deg)}
 .milestone-polaroid img{width:100%;height:230px;object-fit:cover}
 .milestone-hand,.milestone-paper .milestone-hand{display:block;font:1.25rem var(--font-hand);color:var(--accent-sage);text-align:center;padding-top:5px}
 .milestone-cert-paper{position:absolute;width:40%;right:0;bottom:10px;transform:rotate(2deg)}
@@ -2264,11 +2246,8 @@ button {
 .milestone-paper .milestone-hand{position:absolute;right:1rem;bottom:.45rem;font-size:1.1rem}
 .washi-tape-strip{background:var(--bg-tape)}.washi-tape-strip.washi-sage{background:color-mix(in srgb, var(--tape-sage) 45%, transparent)}.washi-tape-strip.washi-rose{background:color-mix(in srgb, var(--accent) 40%, transparent)}
 .milestone-placeholder{grid-column:1/-1;border:1px dashed var(--border-medium);padding:1.6rem;text-align:center;color:var(--accent-sage);font-size:1.7rem}
-.cert-reveal{opacity:0;transform:translateY(24px) rotate(var(--card-rotation,0deg));transition:opacity .55s ease var(--reveal-delay,0ms),transform .55s ease var(--reveal-delay,0ms)}
-.cert-reveal.is-visible{opacity:1;transform:translateY(0) rotate(var(--card-rotation,0deg))}.milestone-paper:nth-child(1){--card-rotation:-1.2deg}.milestone-paper:nth-child(2){--card-rotation:.8deg}.milestone-paper:nth-child(3){--card-rotation:-.6deg}
-.cert-reveal .washi-tape-strip{opacity:0;transition:opacity .35s ease calc(var(--reveal-delay,0ms) + 180ms)}.cert-reveal.is-visible .washi-tape-strip{opacity:1}
+.milestone-paper:nth-child(1){--card-rotation:-1.2deg}.milestone-paper:nth-child(2){--card-rotation:.8deg}.milestone-paper:nth-child(3){--card-rotation:-.6deg}
 #certificates :focus-visible{outline:2px solid var(--accent-sage);outline-offset:4px}
-@keyframes milestone-float{50%{transform:translateY(-8px) rotate(-2deg)}}
 @media(max-width:900px){.milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.milestone-featured{padding:1.3rem}.milestone-featured-grid{grid-template-columns:1fr;gap:1.2rem}.milestone-feature-photos{min-height:260px}.milestone-polaroid img{height:190px}.milestone-grid{grid-template-columns:1fr;gap:1.25rem}.milestone-paper{transform:none!important}.milestone-placeholder{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){#certificates .cert-reveal{opacity:1;transform:none;transition:none}#certificates .washi-tape-strip{opacity:1;transition:none}.milestone-polaroid{animation:none}}
@@ -2314,22 +2293,9 @@ button {
 .nav-number{font-size:.58rem;color:var(--accent);font-weight:500}
 @media(max-width:760px){.nav-resume-btn{padding:.38rem .7rem;font-size:.72rem}.nav-menu{gap:1rem}}
 
-/* Draw the terracotta hero underline after the headline appears. */
+/* Hero terracotta underline (drawn by GSAP DrawSVGPlugin) */
 .scribble-underline path {
-  stroke-dasharray: 110;
-  stroke-dashoffset: 110;
-  animation: draw-terracotta-underline 0.85s ease 0.8s forwards;
-}
-
-@keyframes draw-terracotta-underline {
-  to { stroke-dashoffset: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scribble-underline path {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
+  will-change: stroke-dashoffset;
 }
 
 

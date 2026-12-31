@@ -135,6 +135,24 @@
     </div>
   </header>
 
+  <!-- Single Persistent Pip Companion (reparented via GSAP Flip into #certificates) -->
+  <aside class="guide" id="guide" aria-label="Pip your penguin companion">
+    <div class="guide-bubble" id="guide-bubble" aria-live="polite">
+      <span id="guide-text"></span>
+      <button class="guide-close" id="guide-close" type="button" aria-label="Hide message">&times;</button>
+    </div>
+    <button class="guide-penguin" id="guide-penguin" type="button" aria-label="Pip: tap for comment">
+      <img
+        id="guide-pip-img"
+        src="images/pip-creative.svg"
+        alt="Pip the penguin companion"
+        class="guide-pip-img"
+      >
+    </button>
+  </aside>
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
   <main>
     <!-- ============================================================ -->
     <!-- HERO SECTION (Personal Creative Space)                       -->
@@ -423,29 +441,15 @@
     <!-- ============================================================ -->
     <section id="certificates" class="certificates-section">
       <div class="container">
-        <div class="cert-section-header">
+        <div class="cert-section-header" id="cert-section-header">
           <div class="cert-section-copy">
             <span class="section-eyebrow font-hand">// 03 · MILESTONES &amp; CREDENTIALS</span>
             <h2 class="section-title font-serif">The journey <em>so</em> far.</h2>
             <p class="section-subtitle">A college team collaboration built to solve a real everyday challenge.</p>
           </div>
-            <aside class="guide" id="guide" aria-label="Pip your penguin companion">
-    <div class="guide-bubble" id="guide-bubble" aria-live="polite">
-      <span id="guide-text"></span>
-      <button class="guide-close" id="guide-close" type="button" aria-label="Hide message">&times;</button>
-    </div>
-    <button class="guide-penguin" id="guide-penguin" type="button" aria-label="Pip: tap for comment">
-      <img
-        id="guide-pip-img"
-        src="images/pip-creative.svg"
-        alt="Pip the penguin companion"
-        class="guide-pip-img"
-      >
-    </button>
-  </aside>
         </div>
         <div class="cert-timeline-container" id="cert-timeline-container">
-          <article class="milestone-featured cert-reveal">
+          <article class="milestone-featured cert-reveal" data-pose="proud">
             <div class="project-issue-bar">
               <span class="project-issue-label">RANK 1 · 2025–26 // ACADEMIC EXCELLENCE</span>
               <div class="project-pill-tags"><span class="project-tag-pill">Batch Topper</span><span class="project-tag-pill">Integrated MCA</span></div>
@@ -466,26 +470,19 @@
             </div>
           </article>
           <div class="milestone-grid">
-            <button class="milestone-paper cert-reveal" type="button" onclick="openCertModal('images/cert-digital-marketing.jpg','Digital Marketing &amp; Creative Advertising — September 2025 · Rajagiri College of Social Sciences')">
+            <button class="milestone-paper cert-reveal" data-pose="creative" type="button" onclick="openCertModal('images/cert-digital-marketing.jpg','Digital Marketing &amp; Creative Advertising — September 2025 · Rajagiri College of Social Sciences')">
               <span class="washi-tape-strip" aria-hidden="true"></span><span class="milestone-thumb"><img src="images/cert-digital-marketing.jpg" alt="Digital Marketing and Creative Advertising certificate" loading="lazy"></span><span class="milestone-mono">SEPTEMBER 2025</span><span class="milestone-paper-title font-serif">Digital Marketing &amp; Creative Advertising</span><span class="milestone-issuer">Rajagiri College of Social Sciences</span><span class="milestone-hand">creative spark ✦</span>
             </button>
-            <button class="milestone-paper cert-reveal" type="button" onclick="openCertModal('images/cert-data-science-ai-ml.jpg','Foundations of Data Science, AI &amp; Machine Learning — 24 February 2026 · Grant Thornton Bharat × RCSS')">
+            <button class="milestone-paper cert-reveal" data-pose="data" type="button" onclick="openCertModal('images/cert-data-science-ai-ml.jpg','Foundations of Data Science, AI &amp; Machine Learning — 24 February 2026 · Grant Thornton Bharat × RCSS')">
               <span class="washi-tape-strip washi-sage" aria-hidden="true"></span><span class="milestone-thumb"><img src="images/cert-data-science-ai-ml.jpg" alt="Foundations of Data Science, AI and Machine Learning certificate" loading="lazy"></span><span class="milestone-mono">24 FEBRUARY 2026</span><span class="milestone-paper-title font-serif">Foundations of Data Science, AI &amp; Machine Learning</span><span class="milestone-issuer">Grant Thornton Bharat × RCSS</span><span class="milestone-hand">star performer ✦</span>
             </button>
-            <button class="milestone-paper cert-reveal" type="button" onclick="openCertModal('images/cert-machine-learning-deployment.jpg','End-to-End Machine Learning: From Data to Deployment — 28 September 2026 · Grant Thornton Bharat × RCSS')">
+            <button class="milestone-paper cert-reveal" data-pose="future" type="button" onclick="openCertModal('images/cert-machine-learning-deployment.jpg','End-to-End Machine Learning: From Data to Deployment — 28 September 2026 · Grant Thornton Bharat × RCSS')">
               <span class="washi-tape-strip washi-rose" aria-hidden="true"></span><span class="milestone-thumb"><img src="images/cert-machine-learning-deployment.jpg" alt="End-to-End Machine Learning from Data to Deployment certificate" loading="lazy"></span><span class="milestone-mono">28 SEPTEMBER 2026</span><span class="milestone-paper-title font-serif">End-to-End Machine Learning: Data to Deployment</span><span class="milestone-issuer">Grant Thornton Bharat × RCSS</span><span class="milestone-hand">built step by step ✦</span>
             </button>
             <div class="milestone-placeholder font-hand cert-reveal">more milestones in the making ✦</div>
           </div>
         </div>
       </div>
-      <script>
-        (function(){var section=document.getElementById('certificates');var cards=document.querySelectorAll('#certificates .cert-reveal');
-          if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window)){cards.forEach(function(c){c.classList.add('is-visible')});return}
-          var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-visible');if(section)section.classList.add('cert-revealed');observer.unobserve(e.target)}})},{threshold:.12});
-          cards.forEach(function(c,i){c.style.setProperty('--reveal-delay',(i%4)*100+'ms');observer.observe(c)});
-        })();
-      </script>
     </section>
 
     <!-- ============================================================ -->
@@ -554,6 +551,8 @@
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>
+    </div>
+  </div>
 
   <!-- ============================================================ -->
   <!-- CERTIFICATE LIGHTBOX MODAL (Single Certificate)              -->
@@ -875,78 +874,14 @@
         say(mapped, false);
       }
 
-      // Observe section entry for general tour outside certificates
-      if ('IntersectionObserver' in window) {
-        var tourObserver = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting && !isInsideCerts) {
-              setSection(e.target.id);
-            }
-          });
-        }, { rootMargin: '-40% 0px -45% 0px' });
-
-        ['top', 'about', 'skills', 'projects', 'contact'].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) tourObserver.observe(el);
-        });
-
-        // Certificates Section Observer: Handles Pip's smooth entry & exit
-        if (certsSection) {
-          var certsObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting && !isInsideCerts) {
-                isInsideCerts = true;
-                guide.classList.add('guide--in-certs');
-                guide.setAttribute('data-side', 'right');
-                setPipPose('proud');
-                say('certificates', false);
-              } else if (!entry.isIntersecting && isInsideCerts) {
-                isInsideCerts = false;
-                guide.classList.remove('guide--in-certs');
-                guide.removeAttribute('data-side');
-                setPipPose('creative');
-              }
-            });
-          }, { rootMargin: '-8% 0px -8% 0px', threshold: 0.05 });
-
-          certsObserver.observe(certsSection);
-        }
-
-        // Milestone Observer: Transitions Pip's pose and side along the timeline
-        if (milestoneItems.length) {
-          var milestoneObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                var pose = entry.target.getAttribute('data-pose');
-                var side = entry.target.getAttribute('data-side');
-                if (pose) setPipPose(pose);
-                if (side && isInsideCerts) guide.setAttribute('data-side', side);
-                entry.target.classList.add('active');
-              }
-            });
-          }, { rootMargin: '-25% 0px -38% 0px', threshold: 0.1 });
-
-          milestoneItems.forEach(function (item) {
-            milestoneObserver.observe(item);
-          });
-        }
-      }
-
-      // Timeline Spine Scroll Progress
-      function updateTimelineSpineProgress() {
-        if (!timelineContainer || !timelineFill) return;
-        var rect = timelineContainer.getBoundingClientRect();
-        var windowHeight = window.innerHeight;
-        var start = windowHeight * 0.7;
-        var totalDist = rect.height;
-        var scrolled = start - rect.top;
-        var pct = Math.max(0, Math.min(100, (scrolled / totalDist) * 100));
-        timelineFill.style.height = pct + '%';
-      }
-
-      window.addEventListener('scroll', updateTimelineSpineProgress, { passive: true });
-      window.addEventListener('resize', updateTimelineSpineProgress, { passive: true });
-      updateTimelineSpineProgress();
+      // Expose controller for GSAP ScrollTrigger & Flip integration
+      window.__pipController = {
+        setPose: setPipPose,
+        say: say,
+        setSection: setSection,
+        isInsideCerts: function () { return isInsideCerts; },
+        setInsideCerts: function (val) { isInsideCerts = !!val; }
+      };
 
       // Guide interactions outside certificates
       if (guideBtn) {
@@ -972,145 +907,19 @@
   </script>
 
   <!-- ============================================================ -->
-  <!-- PERSONAL SIGNATURE INTRO SCRIPT (Pip Writes "Safwana")       -->
+  <!-- GSAP 3.13 + ALL CONFIGURED PLUGINS (CDN) & gsap.js           -->
   <!-- ============================================================ -->
-  <script>
-    (function () {
-      var introOverlay = document.getElementById('signature-intro');
-      var path = document.getElementById('signature-path');
-      var pipGroup = document.getElementById('intro-pip-group');
-      var star = document.getElementById('signature-star');
-      var skipBtn = document.getElementById('intro-skip-btn');
-      var eyesWriting = document.getElementById('pip-eyes-writing');
-      var eyesHappy = document.getElementById('pip-eyes-happy');
-      var rightFlipper = document.getElementById('pip-right-flipper');
-
-      if (!introOverlay || !path || !pipGroup) return;
-
-      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var introSeen = sessionStorage.getItem('safwana_intro_played');
-
-      function dismissIntro(immediate) {
-        if (immediate) {
-          introOverlay.style.display = 'none';
-        } else {
-          introOverlay.classList.add('intro-fade-out');
-          setTimeout(function () {
-            if (introOverlay.parentNode) introOverlay.parentNode.removeChild(introOverlay);
-          }, 700);
-        }
-        document.body.style.overflow = '';
-        sessionStorage.setItem('safwana_intro_played', 'true');
-      }
-
-      if (prefersReducedMotion || introSeen) {
-        dismissIntro(true);
-        return;
-      }
-
-      // Lock scrolling while intro is active
-      document.body.style.overflow = 'hidden';
-
-      // Setup path stroke-dasharray and initial offset
-      var totalLength = path.getTotalLength();
-      path.style.strokeDasharray = totalLength;
-      path.style.strokeDashoffset = totalLength;
-
-      // Position Pip initially at stroke origin (x - 70, y - 45.5) with scale(0.72)
-      var startPt = path.getPointAtLength(0);
-      pipGroup.setAttribute('transform', 'translate(' + (startPt.x - 70) + ',' + (startPt.y - 45.5) + ') scale(0.72)');
-
-      // Skip button handler
-      if (skipBtn) {
-        skipBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          dismissIntro(false);
-        });
-      }
-
-      // Allow clicking canvas or pressing Esc / Space / Enter to skip
-      introOverlay.addEventListener('click', function () {
-        dismissIntro(false);
-      });
-      document.addEventListener('keydown', function onIntroKey(e) {
-        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
-          document.removeEventListener('keydown', onIntroKey);
-          dismissIntro(false);
-        }
-      });
-
-      // Show caption after brief delay
-      setTimeout(function () {
-        introOverlay.classList.add('intro-active');
-      }, 150);
-
-      var DURATION = 2300; // 2.3 seconds of writing
-      var startTime = null;
-
-      function easeInOutQuad(t) {
-        return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
-      }
-
-      function render(timestamp) {
-        if (!startTime) startTime = timestamp;
-        var elapsed = timestamp - startTime;
-        var progress = Math.min(elapsed / DURATION, 1);
-        var eased = easeInOutQuad(progress);
-
-        var currentDist = eased * totalLength;
-        path.style.strokeDashoffset = totalLength - currentDist;
-
-        var pt = path.getPointAtLength(currentDist);
-        var waddleAngle = Math.sin(progress * Math.PI * 10) * 2.5;
-
-        // Position Pip so his body stays to the left of the stroke, with brush tip at (pt.x, pt.y)
-        pipGroup.setAttribute('transform', 
-          'translate(' + (pt.x - 70) + ',' + (pt.y - 45.5) + ') ' +
-          'scale(0.72) ' +
-          'rotate(' + waddleAngle + ' 100 65)'
-        );
-
-        if (progress < 1) {
-          requestAnimationFrame(render);
-        } else {
-          onComplete(pt);
-        }
-      }
-
-      function onComplete(endPt) {
-        // Lift brush slightly and step back proudly
-        pipGroup.setAttribute('transform', 
-          'translate(' + (endPt.x - 76) + ',' + (endPt.y - 52) + ') scale(0.72)'
-        );
-        
-        // Show cheerful happy eyes (^ ^)
-        if (eyesWriting) eyesWriting.style.display = 'none';
-        if (eyesHappy) eyesHappy.style.display = 'block';
-
-        // Tiny cheerful wave from left flipper
-        var leftFlipper = document.getElementById('pip-left-flipper');
-        if (leftFlipper) {
-          leftFlipper.style.transition = 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)';
-          leftFlipper.style.transformOrigin = '31px 73px';
-          leftFlipper.style.transform = 'rotate(-22deg)';
-        }
-
-        // Star flourish blooms with golden sparkle
-        if (star) {
-          star.classList.add('active');
-        }
-
-        // Proud pause (~650ms), then smooth fade out into portfolio
-        setTimeout(function () {
-          dismissIntro(false);
-        }, 650);
-      }
-
-      // Start writing after initial 200ms breath
-      setTimeout(function () {
-        requestAnimationFrame(render);
-      }, 200);
-    })();
-  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MorphSVGPlugin.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Observer.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+  <script defer src="gsap.js"></script>
 </body>
 </html>
